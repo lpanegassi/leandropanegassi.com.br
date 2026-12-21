@@ -1,0 +1,51 @@
+# Leandro Panegassi
+
+> Consultor e estrategista de Digital Analytics, Marketing Analytics e Martech no Brasil. Mais de 15 anos de experiência, mais de 80 projetos em grandes empresas (bancos, financeiras, seguradoras, varejo, saúde, telecomunicações e bens de consumo) e mais de 400 profissionais formados. Head de Digital Analytics na Leega, fundador da Tecla Consulting e fundador da comunidade Tecla Digital Analytics (2018). Base em São Paulo, SP.
+
+## Página principal
+
+- [Leandro Panegassi, Digital Analytics](https://leandropanegassi.com.br/): biografia, especialidades, trajetória, cases, comunidade, palestras e perguntas frequentes.
+- [LinkedIn](https://www.linkedin.com/in/leandropanegassi)
+
+## Especialidades
+
+- Digital Analytics: arquitetura de mensuração web, app e server-side; Google Analytics 4, Google Tag Manager e BigQuery; governança e qualidade de dados; Analytics Engineering.
+- Marketing Analytics: Marketing Mix Modeling, incrementalidade e experimentos, atribuição, eficiência de investimento em mídia.
+- CRM e Customer Analytics: Customer Lifetime Value, segmentação comportamental, jornada do cliente, propensão, retenção e churn.
+- Martech e IA: arquitetura de dados e CDP, integração de plataformas, automação de marketing, agentes de IA para marketing.
+- Estratégia e liderança: gestão de operações de Analytics, formação de equipes, maturidade analítica.
+- CRO e experimentação: testes A/B e multivariados, pesquisa de comportamento e fricção, priorização de hipóteses.
+
+## Trajetória
+
+- 2015: CI&T, Especialista em Digital Analytics (30+ projetos, 100+ pessoas treinadas).
+- 2017: Zoly, Gerente de Analytics; palestrante no LATAM Retail Show.
+- 2018: Gauge (Stefanini), Head de Analytics, time de 30 pessoas.
+- 2018: Tecla Digital, sócio-fundador; migração técnica de 200+ sites.
+- 2018: fundação da comunidade Tecla Digital Analytics.
+- 2019: Banco Safra, consultor que criou e estruturou a área de Digital Analytics.
+- 2020: Allya, sócio, CTO e CDO.
+- 2021: fundação da Tecla Consulting.
+- 2022: Squad Premium, Diretor de Digital Analytics (área criada do zero).
+- 2024: Coploy, CEO e sócio (startup de entrevistas com IA, Google for Startups).
+- 2025: Locus, VP de Tecnologia e IA; AWS CTO Fellowship.
+- Hoje: Leega, Head de Digital Analytics.
+
+## Comunidade Tecla Digital Analytics
+
+Fundada por Leandro Panegassi em 2018 como grupo independente e sem fins lucrativos no WhatsApp; expandida para o Telegram em 2020. Mais de 600 membros ativos. Leandro é associado à Digital Analytics Association (EUA) desde 2022.
+
+## Certificações
+
+- Google Analytics 4 Certification (2022).
+- Google Analytics Individual Qualification (2016, 2019 e 2022).
+- Instrutor de Google Analytics e Google Tag Manager.
+
+## Palestras e imprensa
+
+- Web Summit Rio (2025): conversa sobre IA, analytics e mercado.
+- Growth Box Podcast (2024): Digital Analytics.
+- Adjust Growth Lab (2024): mesa redonda com a comunidade.
+- Vídeo-aula GA4 e BigQuery (2023, YouTube).
+- Podcast Squad Premium (2022).
+- LATAM Retail Show (2017): cultura orientada a dados.
