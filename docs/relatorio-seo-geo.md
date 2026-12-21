@@ -1,0 +1,67 @@
+# Relatório: SEO, GEO e visibilidade em LLMs
+
+Implementação do guia `ORIENTACAO-CLAUDE-CODE-SEO-GEO.md` em 21/12/2026.
+
+## Como manter
+
+Depois de mudar qualquer página, post ou material, rode na raiz do repositório:
+
+```
+python3 tools/build.py   # gera JSON-LD, sitemap, feed, llms.txt, páginas dos materiais
+python3 tools/check.py   # testes de aceite estáticos
+```
+
+`tools/og.py` (imagens de compartilhamento) e `tools/pdfmeta.py` (metadados dos PDFs) precisam de Pillow e pypdf e só precisam rodar quando entrar imagem ou PDF novo.
+
+Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
+
+```json
+{ "consent-mode-v2-e-gtm-server-side": { "publicado": "2026-11-10", "atualizado": "2026-12-01" } }
+```
+
+## O que foi feito
+
+| Fase | Feito |
+|---|---|
+| 1. Base técnica | HTML estático (sem dependência de JS). Posts em `/blog/<slug>/`. `robots.txt` liberando buscadores e robôs de IA. `sitemap.xml` gerado com `lastmod` do último commit de cada arquivo, incluindo os 4 PDFs e as 4 páginas de material. Canonical absoluto em todas as páginas. 404 personalizada. Imagens em WebP com `width`, `height`, `lazy` abaixo da dobra e `fetchpriority="high"` na principal. Fontes hospedadas no próprio site com `font-display: swap` e pré-carga de Space Grotesk e Inter. Favicon. IndexNow com chave na raiz e GitHub Action que envia as URLs alteradas após cada publicação. |
+| 2. Dados estruturados | Home: WebSite, Person, ProfessionalService, ProfilePage, FAQPage (perguntas visíveis) e BreadcrumbList. Blog: Blog com a lista de posts e BreadcrumbList. Posts: BlogPosting com `articleSection`, autor e BreadcrumbList, sem datas. Materiais: CollectionPage com `hasPart`; cada material com Article, MediaObject do PDF e BreadcrumbList. Tudo gerado por `tools/build.py` a partir dos mesmos dados da página. |
+| 3. On-page | Open Graph e Twitter em todas as páginas, com imagem 1200x630 própria (`/og/`). Breadcrumb visível em blog, posts e materiais. Cada post liga ao material do mesmo tema; cada material liga aos posts do tema. Foco visível nos links. |
+| 4. GEO | Caixa de autor ao fim de cada post (foto, nome, descritor, bio tirada dos seus PDFs e link para a trajetória). Campo "Publicado em / Atualizado em" pronto, aparece quando houver data. |
+| 5. Materiais | Página HTML de cada material em `/materiais-ricos/<slug>/` com título, resumo, índice dos slides, números citados com fonte, botão de download e posts relacionados. Todo o texto foi tirado dos próprios PDFs. Título, autor, assunto e palavras-chave preenchidos nos metadados dos PDFs (todos abaixo de 500 KB). |
+| 6. Arquivos para IA | `llms.txt` (Sobre, Blog, Materiais), `llms-full.txt` com os 12 posts em Markdown e `feed.xml` (RSS, sem `pubDate` enquanto não houver data), declarado em todas as páginas. |
+| 7. Medição | `docs/monitoramento-geo.md` com 20 perguntas-alvo. GTM e GA4 aguardam os IDs. |
+
+## Testes de aceite
+
+| Teste | Resultado |
+|---|---|
+| HTML sem JS | Passou. Título, texto e JSON-LD estão no HTML entregue. |
+| robots.txt e sitemap.xml | Passou. 23 URLs absolutas, todas com arquivo. |
+| Schemas | JSON-LD válido em todas as páginas (verificação local). Falta rodar o Rich Results Test e o Schema Markup Validator com o domínio no ar. |
+| Lighthouse mobile | Home 99/100/100/100, blog 99/100/100/100, post 100/100/100/100, material 99/100/100/100 (Performance, Acessibilidade, Boas práticas, SEO). Medido em servidor local; refazer com o domínio no ar. |
+| Metadados | Passou. Toda página tem title, description, canonical e og:image. |
+| Links | Passou. Nenhum link interno quebrado; os 4 PDFs existem e estão no sitemap. |
+| Datas | Passou. Nenhuma data inventada. |
+| Privacidade | Parcial. Nada sensível em query string. O e-mail de contato continua escrito na página (ver pendências). |
+
+## Pendências que dependem de você
+
+1. **Datas dos 12 posts.** Sem elas, não há `datePublished`, "Publicado em" nem `pubDate` no feed.
+2. **Perfis para `sameAs`.** Hoje só o LinkedIn. Se quiser incluir outros (GitHub, YouTube, Instagram, Lattes), me passe as URLs.
+3. **Google Search Console e Bing Webmaster Tools.** Preciso do código de verificação de cada um (meta tag ou registro TXT no DNS).
+4. **GTM e GA4.** Preciso do ID do container e da escolha do banner de cookies (CMP) para instalar com Consent Mode v2, os eventos e o canal "Tráfego de IA".
+5. **Títulos e descrições fora da faixa.** 16 títulos e 13 descrições (posts, home, listagens e o título do capítulo 1) estão fora de 50 a 60 e 140 a 160 caracteres. São textos seus, então não mexi. `python3 tools/check.py` lista cada um.
+6. **Conteúdo GEO dos posts.** Bloco "Resposta direta", H2 em forma de pergunta e links para fontes primárias exigem editar seu texto. Posso propor as mudanças post a post para você aprovar.
+7. **Páginas-pilar.** As 4 páginas de tema precisam de um texto de 300+ palavras escrito ou aprovado por você.
+8. **Página `/sobre/`.** Hoje a biografia está na home. Uma página separada repetiria o mesmo texto; decida se quer uma versão própria.
+9. **Capas repetidas.** Três pares de posts usam a mesma imagem de capa: ActiveCampaign e Data Manager API; Consent Mode e Pixels/CIPA; CRM e churn e SDK ou data warehouse.
+10. **Telefone nos PDFs.** O último slide de cada PDF traz o seu celular, que fica público para download.
+11. **Foto.** A foto dos PDFs é diferente da foto do site. O guia pede a mesma foto em todo lugar.
+12. **Depoimentos como `Review`.** Não marquei. O Google não exibe avaliações que uma pessoa publica sobre si mesma, e a marcação pode ser vista como autopromoção.
+
+## Itens do guia não aplicáveis ou adaptados
+
+- **E-mail por variável de ambiente.** O site é estático no GitHub Pages, sem servidor para ler variável. O e-mail é o contato público e aparece na página de qualquer forma.
+- **Redirecionamento http → https e www.** O GitHub Pages faz isso sozinho. O HTTPS obrigatório será ligado assim que o DNS propagar.
+- **`Content-Disposition: attachment`.** O GitHub Pages não permite cabeçalho personalizado. Os botões usam o atributo `download`.
+- **Endereços antigos dos posts (`/blog/<slug>.html`).** Ficaram no ar poucas horas, só no endereço do GitHub, e não chegaram a ser indexados. Agora caem na 404.
