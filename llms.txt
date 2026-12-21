@@ -49,3 +49,7 @@ Fundada por Leandro Panegassi em 2018 como grupo independente e sem fins lucrati
 - Vídeo-aula GA4 e BigQuery (2023, YouTube).
 - Podcast Squad Premium (2022).
 - LATAM Retail Show (2017): cultura orientada a dados.
+
+## Contato
+
+Consultoria, treinamentos e palestras: leandro@tecla.consulting
