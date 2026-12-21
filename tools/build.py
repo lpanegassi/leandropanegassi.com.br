@@ -137,6 +137,7 @@ def person_ref():
 # ---------------------------------------------------------------- dados
 MATERIAIS = json.loads(read("data/materiais.json"))
 DATAS = json.loads(read("data/posts-datas.json")) if os.path.exists("data/posts-datas.json") else {}
+GEO = json.loads(read("data/posts-geo.json")) if os.path.exists("data/posts-geo.json") else {}
 
 POSTS = []
 for slug in sorted(os.listdir("blog")):
@@ -190,7 +191,7 @@ def build_material_pages():
         url = f"{SITE}/materiais-ricos/{sl}/"
         pdf = f"/materiais-ricos/pdf/{sl}.pdf"
         size_kb = round(os.path.getsize(pdf[1:]) / 1024)
-        title = f"{m['titulo']} (PDF) | {AUTOR}"
+        title = f"{m.get('titulo_seo') or m['titulo'] + ' (PDF)'} | {AUTOR}"
         desc = f"{m['capitulo']} da série de Digital Analytics em PDF: {m['resumo']}"
         if len(desc) > 160:
             desc = desc.replace(" em PDF:", ":")
@@ -290,7 +291,11 @@ def build_posts():
             ".autor strong{font:700 18px 'Space Grotesk';color:#F3F0E8}.autor a{color:#19C37D}"
             ".mat{margin:36px 0 0;padding:20px 22px;border-left:3px solid #19C37D;background:#171C24;border-radius:0 14px 14px 0}"
             ".mat p{margin:0!important;font-size:16px!important}.mat a{color:#19C37D;font-weight:600}"
-            ".datas{font:500 12px 'IBM Plex Mono';letter-spacing:.06em;color:#A9B0BC;margin-top:6px}"), "gen")
+            ".datas{font:500 12px 'IBM Plex Mono';letter-spacing:.06em;color:#A9B0BC;margin-top:6px}"
+            ".rd{margin:30px 0 6px;padding:20px 24px;border-left:3px solid #19C37D;background:#171C24;border-radius:0 14px 14px 0}"
+            ".rd small{display:block;font:500 12px 'IBM Plex Mono';letter-spacing:.2em;text-transform:uppercase;color:#19C37D;margin-bottom:8px}"
+            ".rd p{margin:0!important;color:#F3F0E8!important}"
+            ".fontes ul{padding-left:22px}.fontes li{font-size:16px!important;margin:8px 0!important}.fontes a{color:#19C37D}"), "gen")
         s = put_block(s, "bc", breadcrumb_html(crumbs), '<div class="k">')
         d = DATAS.get(sl, {})
         datas = ""
@@ -299,14 +304,24 @@ def build_posts():
             if d.get("atualizado") and d["atualizado"] != d["publicado"]:
                 datas += f' · Atualizado em <time datetime="{d["atualizado"]}">{d["atualizado"]}</time>'
         s = put_block(s, "datas", f'<div class="datas">{datas}</div>' if datas else "", '<p class="lead">')
+        g = GEO.get(sl, {})
+        rd = (f'<div class="rd"><small>Resposta direta</small><p>{esc(g["resposta"])}</p></div>') if g.get("resposta") else ""
+        if "<!--resposta-->" not in s:
+            i = s.find('<div class="by">')
+            j = s.find("</div>", i) + len("</div>")
+            s = s[:j] + "<!--resposta--><!--/resposta-->" + s[j:]
+        s = put_block(s, "resposta", rd, "")
+        fontes = ("<section class=\"fontes\"><h2>Fontes</h2><ul>" + "".join(
+            f'<li><a href="{esc(f["url"])}" rel="noopener">{esc(f["titulo"])}</a></li>' for f in g.get("fontes", []))
+            + "</ul></section>") if g.get("fontes") else ""
         m = MAT_DO_POST.get(sl)
         mat = (f'<aside class="mat"><p>Material relacionado: <a href="/materiais-ricos/{m["slug"]}/">'
                f'{esc(m["titulo"])}</a>, {m["capitulo"].lower()} da série de Digital Analytics em PDF.</p></aside>') if m else ""
         autor = (f'<aside class="autor" aria-label="Sobre o autor"><img src="/img/leandro-panegassi.webp" width="72" height="72" '
                  f'alt="Foto de {AUTOR}" loading="lazy"><div><strong>{AUTOR}</strong><p>{DESCRITOR}</p><p>{esc(BIO)} '
                  f'<a href="/#sobre">Conheça a trajetória</a>.</p></div></aside>')
-        s = put_block(s, "extra", mat + autor, '<a class="back"')
-        post = {"@type": "BlogPosting", "@id": url + "#post", "headline": x["titulo"], "description": x["lead"],
+        s = put_block(s, "extra", fontes + mat + autor, '<a class="back"')
+        post = {"@type": "BlogPosting", "@id": url + "#post", "headline": x["titulo"], "description": x["meta_desc"],
                 "image": og_img("post", sl), "inLanguage": "pt-BR", "url": url, "mainEntityOfPage": url,
                 "articleSection": x["categoria"], "author": person_ref(), "publisher": {"@id": PERSON_ID},
                 "isPartOf": {"@id": SITE + "/blog/#blog"}}
@@ -398,6 +413,7 @@ def post_markdown(x):
     s = read(x["path"])
     art = re.search(r"<article>(.*?)</article>", s, re.S).group(1)
     art = re.sub(r"<!--(bc|datas|extra)-->.*?<!--/\1-->", "", art, flags=re.S)
+    art = re.sub(r'<div class="rd"><small>.*?</small><p>(.*?)</p></div>', lambda m: "\n<p><b>Resposta direta:</b> " + m.group(1) + "</p>\n", art, flags=re.S)
     art = re.sub(r'<a class="back".*?</a>', "", art, flags=re.S)
     art = re.sub(r'<div class="(k|by)">.*?</div>', "", art, flags=re.S)
     art = re.sub(r"<h1[^>]*>(.*?)</h1>", lambda m: "\n# " + text(m.group(1)) + "\n", art, flags=re.S)
@@ -406,6 +422,9 @@ def post_markdown(x):
     art = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: "\n" + m.group(1) + "\n", art, flags=re.S)
     art = re.sub(r"<b>(.*?)</b>", r"**\1**", art)
     md = text(re.sub(r"</?(ul|ol)>", "\n", art))
+    fontes = GEO.get(x["slug"], {}).get("fontes", [])
+    if fontes:
+        md += "\n\n## Fontes\n\n" + "\n".join(f"- [{f['titulo']}]({f['url']})" for f in fontes)
     return re.sub(r"\n{3,}", "\n\n", md).strip()
 
 

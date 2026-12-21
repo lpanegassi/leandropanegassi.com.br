@@ -1,0 +1,145 @@
+{
+ "activecampaign-meta-conversions-api": {
+  "resposta": "Para não perder conversão entre o ActiveCampaign e a Meta, aponte os webhooks para um endpoint sob seu controle, como um server GTM bem dimensionado ou um gateway dedicado, que limpa e enriquece o payload antes de enviar à Conversions API. Integrações nativas ou via Zapier atrasam o sinal, e a campanha passa a otimizar com dado velho.",
+  "fontes": [
+   {
+    "titulo": "Stape: conversion tracking do ActiveCampaign",
+    "url": "https://stape.io/blog/activecampaign-conversion-tracking"
+   },
+   {
+    "titulo": "Meta: documentação da Conversions API",
+    "url": "https://developers.facebook.com/docs/marketing-api/conversions-api"
+   },
+   {
+    "titulo": "Meta: Signals Gateway",
+    "url": "https://developers.facebook.com/documentation/ads-commerce/gateway-products/signals-gateway"
+   }
+  ]
+ },
+ "apple-bloqueia-ids-alternativos": {
+  "resposta": "A Apple usa uma lista de bloqueio remota do WebKit que intercepta, na camada de rede do Safari, as chamadas aos endpoints de LiveRamp, ID5 e UID2. Sem esses IDs, frequência e personalização sem cookie no iOS perdem sinal. A alternativa viável é resolver a identidade first-party no servidor, dentro do domínio da marca.",
+  "fontes": [
+   {
+    "titulo": "AdExchanger: Apple e o bloqueio de empresas de dados programáticos no iOS",
+    "url": "https://adexchanger.com/privacy/apple-has-far-reaching-plans-to-block-hundreds-of-programmatic-data-companies-from-ios"
+   },
+   {
+    "titulo": "WebKit: prevenção de rastreamento",
+    "url": "https://webkit.org/tracking-prevention/"
+   }
+  ]
+ },
+ "consent-mode-v2-e-gtm-server-side": {
+  "resposta": "O Consent Mode v2 decide quais tags disparam, mas não inspeciona o conteúdo da requisição. Se a URL carrega e-mail, CPF ou token, o GTM server-side repassa esse dado ao Google, a menos que você ative o Data Redaction no GA4 ou configure Transformations no sGTM.",
+  "fontes": [
+   {
+    "titulo": "Google: Consent Mode",
+    "url": "https://developers.google.com/tag-platform/security/guides/consent"
+   },
+   {
+    "titulo": "Google Analytics: Data Redaction",
+    "url": "https://support.google.com/analytics/answer/13544947"
+   },
+   {
+    "titulo": "Google: Transformations no GTM server-side",
+    "url": "https://developers.google.com/tag-platform/tag-manager/server-side/transformations"
+   },
+   {
+    "titulo": "Google Cloud: preços do Cloud Run",
+    "url": "https://cloud.google.com/run/pricing"
+   }
+  ]
+ },
+ "crm-em-tempo-real-e-churn": {
+  "resposta": "O churn escapa porque o CRM recebe o comportamento em lote, depois que a sessão acabou. A saída é filtrar as interações secundárias na borda e enviar ao CRM só estados de intenção, gatilhos de abandono e índices de afinidade, ativados enquanto o cliente ainda está no canal.",
+  "fontes": []
+ },
+ "data-lake-e-agentes-de-ia": {
+  "resposta": "O object storage, como S3 ou Azure Blob, foi feito para ler arquivos grandes em sequência. Agentes de IA fazem milhares de leituras pequenas e simultâneas, o que dispara a latência p99, o overhead de conexão e o throttling por prefixo. A mitigação é cache local, banco vetorial e object storage só como arquivo frio.",
+  "fontes": [
+   {
+    "titulo": "VentureBeat (apresentado pela F5): agentes de IA e object storage",
+    "url": "https://venturebeat.com/infrastructure/ai-agents-are-breaking-the-batch-era-assumptions-behind-object-storage"
+   },
+   {
+    "titulo": "AWS: desempenho e limites de requisição no Amazon S3",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+   }
+  ]
+ },
+ "data-manager-api-sgtm-google-ads": {
+  "resposta": "A tag no navegador só coleta o evento e manda ao sGTM. A Data Manager API enriquece o payload com first-party data e envia a conversão ao Google Ads de servidor para servidor, sem bloqueador no caminho. Vale a pena quando a diferença entre as conversões do CRM e as do Google Ads passa de vinte por cento.",
+  "fontes": [
+   {
+    "titulo": "Stape: conversões do Google Ads com a Data Manager API",
+    "url": "https://stape.io/blog/google-ads-conversions-tracking-with-data-manager-api"
+   },
+   {
+    "titulo": "Google: Data Manager API",
+    "url": "https://developers.google.com/data-manager/api/devguides"
+   }
+  ]
+ },
+ "funding-martech-e-lock-in": {
+  "resposta": "Sobrevive o conector que expõe API versionada, com contrato, janela de deprecação e exportação do histórico. Conector proprietário sem isso prende o seu dado a um schema que ninguém documentou. Antes de assinar, meça o custo de sair, não só o de entrar.",
+  "fontes": [
+   {
+    "titulo": "Meio & Mensagem: levantamento da Liga Ventures sobre martechs em 2025",
+    "url": "https://www.meioemensagem.com.br/proxxima/investimentos-em-martechs-tem-queda-significativa-em-2025"
+   }
+  ]
+ },
+ "gtm-descricao-de-versao-com-ia": {
+  "resposta": "Não substitui. A IA do GTM descreve o diff técnico, ou seja, qual tag ou acionador mudou, mas não sabe por que mudou. Trate o texto como rascunho e exija que quem publica complete com o ticket, a área dona da demanda e o objetivo da mudança.",
+  "fontes": [
+   {
+    "titulo": "Simo Ahava: geração automática de informações de versão no GTM",
+    "url": "https://www.simoahava.com/gtmtips/automatically-generate-version-information-in-gtm/"
+   }
+  ]
+ },
+ "headless-shopify-atribuicao": {
+  "resposta": "A atribuição se perde no salto do seu domínio para o checkout do Shopify, porque cookies, sessão e consentimento não atravessam. Para recuperar, use cookies de escopo raiz, receba o pedido por webhook num contêiner de servidor e deduplique pelo ID de transação gerado antes do redirecionamento.",
+  "fontes": [
+   {
+    "titulo": "Shopify: webhooks",
+    "url": "https://shopify.dev/docs/apps/build/webhooks"
+   }
+  ]
+ },
+ "pixels-cipa-vppa-consentimento-server-side": {
+  "resposta": "No navegador, as tags podem disparar antes de o usuário interagir com o banner. Com o sGTM como único gateway de saída, regras de supressão que validam o consentimento e remoção de dado pessoal na origem, nada sai para Meta ou Google sem a escolha do usuário.",
+  "fontes": [
+   {
+    "titulo": "AdExchanger: o problema de privacidade multibilionário da ad tech",
+    "url": "https://www.adexchanger.com/data-privacy-roundup/ad-tech-has-a-multibillion-dollar-privacy-problem-it-started-decades-ago/"
+   },
+   {
+    "titulo": "LGPD: Lei 13.709/2018",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   }
+  ]
+ },
+ "sdk-ou-data-warehouse-amplitude": {
+  "resposta": "Decida na ponta, com SDK, só o que precisa de resposta imediata, como personalização de tela e testes A/B. O resto, como transações de backend e enriquecimento histórico, fica no warehouse e é sincronizado de forma assíncrona, porque o Reverse ETL leva de trinta minutos a várias horas.",
+  "fontes": [
+   {
+    "titulo": "Amplitude: Should I install the Amplitude SDK?",
+    "url": "https://amplitude.com/blog/amplitude-sdk-or-not"
+   }
+  ]
+ },
+ "segment-auto-instrumentation": {
+  "resposta": "Auto-instrumentation acelera a descoberta, mas captura cliques sem semântica. Quando o layout muda, o evento continua disparando e passa a medir outra coisa. Use-o para a cauda longa de interações e mantenha receita, ativação, retenção e funil em um tracking plan com contrato de dados.",
+  "fontes": [
+   {
+    "titulo": "Segment: Auto-Instrumentation",
+    "url": "https://segment.com/blog/ai-ready-instrumentation"
+   },
+   {
+    "titulo": "Segment: Protocols",
+    "url": "https://www.twilio.com/docs/segment/protocols"
+   }
+  ]
+ }
+}

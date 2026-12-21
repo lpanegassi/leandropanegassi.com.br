@@ -50,8 +50,8 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 2. **Perfis para `sameAs`.** Hoje só o LinkedIn. Se quiser incluir outros (GitHub, YouTube, Instagram, Lattes), me passe as URLs.
 3. **Google Search Console e Bing Webmaster Tools.** Preciso do código de verificação de cada um (meta tag ou registro TXT no DNS).
 4. **GTM e GA4.** Preciso do ID do container e da escolha do banner de cookies (CMP) para instalar com Consent Mode v2, os eventos e o canal "Tráfego de IA".
-5. **Títulos e descrições fora da faixa.** 16 títulos e 13 descrições (posts, home, listagens e o título do capítulo 1) estão fora de 50 a 60 e 140 a 160 caracteres. São textos seus, então não mexi. `python3 tools/check.py` lista cada um.
-6. **Conteúdo GEO dos posts.** Bloco "Resposta direta", H2 em forma de pergunta e links para fontes primárias exigem editar seu texto. Posso propor as mudanças post a post para você aprovar.
+5. ~~**Títulos e descrições fora da faixa.**~~ Resolvido em 21/12/2026 com a proposta aprovada (`docs/proposta-on-page.md`). Todas as páginas estão na faixa.
+6. ~~**Conteúdo GEO dos posts.**~~ Resposta direta, subtítulos em forma de pergunta e lista de fontes aplicados em 21/12/2026 (`data/posts-geo.json`). O post sobre CRM e churn segue sem fonte para os casos Starbucks, Sephora e Domino's.
 7. **Páginas-pilar.** As 4 páginas de tema precisam de um texto de 300+ palavras escrito ou aprovado por você.
 8. **Página `/sobre/`.** Hoje a biografia está na home. Uma página separada repetiria o mesmo texto; decida se quer uma versão própria.
 9. **Capas repetidas.** Três pares de posts usam a mesma imagem de capa: ActiveCampaign e Data Manager API; Consent Mode e Pixels/CIPA; CRM e churn e SDK ou data warehouse.
