@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "cap1-maturidade-digital",
+    "titulo": "Maturidade digital: em que nível sua empresa está?",
+    "capitulo": "Capítulo 1",
+    "tema": "Maturidade digital",
+    "slides": 9,
+    "resumo": "Os quatro perfis de maturidade, do Skeptics ao Leaders, com o que priorizar no roadmap de dados em cada estágio.",
+    "intro": [
+      "Maturidade digital começa pela estratégia da liderança executiva.",
+      "O capítulo apresenta quatro perfis de empresa (Skeptics, Adopters, Accelerators e Leaders) e, para cada um, a pergunta da liderança, a virada, o obstáculo, o modelo de operação e o que priorizar no roadmap de dados.",
+      "Avance uma coluna por vez. Pular etapa é o que faz projeto de dado falhar."
+    ],
+    "topicos": [
+      "O modelo: como sua empresa enxerga o digital?",
+      "Perfil 1 de 4, Skeptics: para eles, o digital ainda é custo.",
+      "Perfil 2 de 4, Adopters: o digital funcionou. Agora é repetir em escala.",
+      "Perfil 3 de 4, Accelerators: o digital virou alavanca, mas cada área puxa para um lado.",
+      "Perfil 4 de 4, Leaders: aqui, o digital é o próprio negócio.",
+      "Roadmap em uma tela: do olhar à capacidade de dados."
+    ],
+    "numeros": [
+      {"valor": "63%", "texto": "dos líderes de dados não confiam nos próprios dados.", "fonte": "Gartner, pesquisa com 505 líderes de dados"},
+      {"valor": "+18 p.p.", "texto": "de crescimento de vendas nas marcas mais maduras.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
+      {"valor": "+29 p.p.", "texto": "de eficiência de custo em relação às menos maduras.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
+      {"valor": "9%", "texto": "das marcas estudadas estavam no estágio mais avançado.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
+      {"valor": "71%", "texto": "dos consumidores esperam interações personalizadas.", "fonte": "McKinsey, Next in Personalization, 2021"},
+      {"valor": "+17%", "texto": "de conversão no YouTube e +5% na busca com Enhanced Conversions.", "fonte": "Google, Enhanced Conversions"},
+      {"valor": "+27%", "texto": "em cartões emitidos com Google Ads.", "fonte": "Case Citibanamex, Google Ads"},
+      {"valor": "+40%", "texto": "de receita vinda de personalização nas empresas que crescem mais rápido.", "fonte": "McKinsey, Next in Personalization, 2021"}
+    ],
+    "posts": ["funding-martech-e-lock-in", "data-lake-e-agentes-de-ia", "segment-auto-instrumentation"]
+  },
+  {
+    "slug": "cap2-coleta-e-qualidade-do-sinal",
+    "titulo": "Coleta e qualidade do sinal",
+    "capitulo": "Capítulo 2",
+    "tema": "Coleta e qualidade do sinal",
+    "slides": 9,
+    "resumo": "Oito pontos onde o sinal de conversão se perde, a arquitetura em quatro camadas e um roadmap de 180 dias.",
+    "intro": [
+      "Sua mídia aprende com dados que nunca chegaram.",
+      "Onde o sinal de conversão se perde, quanto isso custa e como montar uma coleta que sustenta mídia, produto e decisão.",
+      "A ordem importa: sem tracking plan e data layer, servidor e API só levam mais rápido um dado que já nasce errado."
+    ],
+    "topicos": [
+      "As dores do mercado: oito pontos onde o sinal se perde antes de virar decisão.",
+      "Arquitetura: do clique ao destino, em quatro camadas.",
+      "Soluções técnicas: oito práticas que devolvem o sinal à mídia.",
+      "Estratégia e iniciativas: um roadmap em três ondas, com todos na mesma mesa.",
+      "Impacto no negócio: quando a coleta falha, o prejuízo não aparece no relatório de dados.",
+      "Como os dados geram valor: sinal confiável vira ganho de mídia, de tempo e de confiança."
+    ],
+    "numeros": [
+      {"valor": "29,5%", "texto": "dos usuários de internet usam bloqueador de anúncios, ao menos às vezes.", "fonte": "GWI, 2º trimestre de 2025"},
+      {"valor": "US$ 12,9 mi", "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.", "fonte": "Gartner, 2021"},
+      {"valor": "70%+", "texto": "em média, das jornadas clique → conversão perdidas por recusa de cookie são recuperadas pela modelagem do Consent Mode.", "fonte": "Google, 2021"},
+      {"valor": "+20%", "texto": "de conversões no YouTube e 3% na Busca com Enhanced Conversions no case MandM Direct.", "fonte": "Google, case MandM Direct"}
+    ],
+    "posts": ["consent-mode-v2-e-gtm-server-side", "pixels-cipa-vppa-consentimento-server-side", "data-manager-api-sgtm-google-ads", "activecampaign-meta-conversions-api", "headless-shopify-atribuicao", "segment-auto-instrumentation", "gtm-descricao-de-versao-com-ia"]
+  },
+  {
+    "slug": "cap3-arquitetura-e-governanca",
+    "titulo": "Arquitetura e governança de dados",
+    "capitulo": "Capítulo 3",
+    "tema": "Arquitetura e governança",
+    "slides": 9,
+    "resumo": "Bronze, prata, ouro e a camada para IA, com oito práticas e os papéis que sustentam a governança.",
+    "intro": [
+      "Dado bruto não decide. Dado governado, sim.",
+      "Como organizar o dado em bronze, prata e ouro para que mídia, produto e negócio usem o mesmo número, com segurança e custo sob controle.",
+      "Medallion não é organizar pastas. É decidir em qual camada cada regra vive e garantir que ela viva só ali."
+    ],
+    "topicos": [
+      "As dores do mercado: seis sinais de que o dado cresceu sem arquitetura.",
+      "Arquitetura: bronze, prata, ouro e a nova camada para IA.",
+      "Soluções técnicas: oito práticas para um dado que se sustenta.",
+      "Estratégia e iniciativas: governança é papel definido, com roadmap e dono.",
+      "Impacto no negócio: sem arquitetura, o custo aparece na decisão, não na nuvem.",
+      "Como os dados geram valor: arquitetura vira velocidade, economia e confiança."
+    ],
+    "numeros": [
+      {"valor": "60%", "texto": "dos projetos de IA sem dado preparado devem ser abandonados até 2026.", "fonte": "Gartner, 2025"},
+      {"valor": "US$ 12,9 mi", "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.", "fonte": "Gartner, 2021"},
+      {"valor": "63%", "texto": "das organizações não têm, ou não sabem se têm, as práticas de gestão de dados certas para IA.", "fonte": "Gartner, 2025"}
+    ],
+    "posts": ["data-lake-e-agentes-de-ia", "sdk-ou-data-warehouse-amplitude", "funding-martech-e-lock-in"]
+  },
+  {
+    "slug": "cap4-identidade-cdp-e-ativacao",
+    "titulo": "Identidade, CDP e ativação",
+    "capitulo": "Capítulo 4",
+    "tema": "Identidade, CDP e ativação",
+    "slides": 11,
+    "resumo": "Como decidir por cliente em vez de por campanha, respeitando o consentimento e provando resultado no P&L.",
+    "intro": [
+      "O problema não é falta de audiência, é excesso de campanhas disputando a mesma pessoa.",
+      "Como transformar perfis espalhados em uma decisão por cliente, que respeita a escolha dele e prova resultado no P&L.",
+      "Supressão e conversão offline costumam liberar investimento antes de qualquer modelo, e esse ganho financia o resto do roadmap."
+    ],
+    "topicos": [
+      "A jornada real: o mesmo cliente aparece em seis momentos, com seis rastros diferentes.",
+      "As dores do mercado: cada área otimiza a sua campanha, e ninguém otimiza o cliente.",
+      "O desperdício invisível: o investimento que vaza em quem não deveria receber mais nada.",
+      "Como o tema se conecta: identidade é onde todas as frentes do digital se encontram.",
+      "Soluções técnicas e arquitetura: arquitetura para decidir por cliente, não só para segmentar.",
+      "Estratégias e iniciativas: uma cliente, uma semana e duas formas de tratar a mesma pessoa.",
+      "Comece pelo que devolve investimento mais rápido.",
+      "Como os dados geram valor: do perfil ao P&L, que decisão muda e como provar."
+    ],
+    "numeros": [
+      {"valor": "76%", "texto": "dos consumidores se frustram quando a empresa não personaliza a interação.", "fonte": "McKinsey, 2021"},
+      {"valor": "3,6", "texto": "dispositivos conectados por pessoa no mundo, na projeção para 2023.", "fonte": "Cisco Annual Internet Report"},
+      {"valor": "3,1", "texto": "dispositivos e conexões por pessoa na América Latina no mesmo período.", "fonte": "Cisco Annual Internet Report"},
+      {"valor": "10 a 15%", "texto": "de aumento de receita é o resultado mais comum da personalização.", "fonte": "McKinsey, 2021"},
+      {"valor": "40%", "texto": "mais receita vinda de personalização nas empresas que crescem mais rápido.", "fonte": "McKinsey, 2021"}
+    ],
+    "posts": ["apple-bloqueia-ids-alternativos", "crm-em-tempo-real-e-churn", "sdk-ou-data-warehouse-amplitude"]
+  }
+]
