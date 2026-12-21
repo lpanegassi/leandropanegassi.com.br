@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://leandropanegassi.com.br/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://leandropanegassi.com.br/materiais-ricos/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/activecampaign-meta-conversions-api.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/apple-bloqueia-ids-alternativos.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/consent-mode-v2-e-gtm-server-side.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/crm-em-tempo-real-e-churn.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/data-lake-e-agentes-de-ia.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/data-manager-api-sgtm-google-ads.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/funding-martech-e-lock-in.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/gtm-descricao-de-versao-com-ia.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/headless-shopify-atribuicao.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/pixels-cipa-vppa-consentimento-server-side.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/sdk-ou-data-warehouse-amplitude.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://leandropanegassi.com.br/blog/segment-auto-instrumentation.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>

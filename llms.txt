@@ -50,6 +50,30 @@ Fundada por Leandro Panegassi em 2018 como grupo independente e sem fins lucrati
 - Podcast Squad Premium (2022).
 - LATAM Retail Show (2017): cultura orientada a dados.
 
+## Blog
+
+- [Blog](https://leandropanegassi.com.br/blog/): análises sobre Digital Analytics, Martech, coleta server-side, privacidade e arquitetura de dados.
+- [ActiveCampaign e Meta CAPI: o webhook que perde conversão](https://leandropanegassi.com.br/blog/activecampaign-meta-conversions-api.html): A Meta e o ActiveCampaign forçam integrações nativas que prometem facilidade, mas destroem o controle da sua latência.
+- [Apple bloqueia LiveRamp, ID5 e UID2 no Safari](https://leandropanegassi.com.br/blog/apple-bloqueia-ids-alternativos.html): Apple acaba de neutralizar as maiores alternativas aos cookies no iOS, deixando a mídia programática sem saída.
+- [Consent Mode v2 e GTM Server-Side: o que o banner não limpa](https://leandropanegassi.com.br/blog/consent-mode-v2-e-gtm-server-side.html): O Consent Mode v2 e o GTM Server-Side resolvem a orquestração do consentimento. Limpar o que trafega na coleta continua sendo responsabilidade de quem implementa.
+- [Seu CRM recebe o dado tarde demais para evitar o churn](https://leandropanegassi.com.br/blog/crm-em-tempo-real-e-churn.html): A maioria das empresas gasta fortunas integrando dados ao CRM para descobrir que a informação chega tarde demais para evitar o churn.
+- [Agentes de IA colapsam o data lake pensado para lote](https://leandropanegassi.com.br/blog/data-lake-e-agentes-de-ia.html): A F5 acaba de mostrar como a arquitetura do seu data lake pode colapsar sob o peso de agentes de inteligência artificial.
+- [Data Manager API no sGTM: atribuição do Google Ads no servidor](https://leandropanegassi.com.br/blog/data-manager-api-sgtm-google-ads.html): A Stape acabou de detalhar como tirar a atribuição do Google Ads do navegador e parar de queimar orçamento de mídia às cegas.
+- [Funding de martech despenca: qual conector sobrevive?](https://leandropanegassi.com.br/blog/funding-martech-e-lock-in.html): O funding de martech brasileira caiu de R$ 1,3 bilhão para R$ 142 milhões em um ano. Quem depende de conector proprietário para coletar e ativar dado deveria estar preocupado com isso, não pelo motivo óbvio.
+- [Descrição de versão do GTM com IA não substitui contexto de negócio](https://leandropanegassi.com.br/blog/gtm-descricao-de-versao-com-ia.html): O histórico de versões do Google Tag Manager provavelmente é um cemitério de publicações vazias, onde debugar a quebra do front-end vira adivinhação.
+- [Headless e checkout do Shopify: a atribuição que se perde](https://leandropanegassi.com.br/blog/headless-shopify-atribuicao.html): Arquitetura headless resolve a performance do front-end, mas destrói a atribuição de marketing.
+- [Pixels, CIPA e VPPA: o consentimento precisa estar no servidor](https://leandropanegassi.com.br/blog/pixels-cipa-vppa-consentimento-server-side.html): A Meta, Google e grupos de mídia dos EUA acumulam US$ 7 bilhões em acordos judiciais por rastreamento indevido via pixel, mas o risco real agora bate na porta das marcas que usam essas ferramentas de terceiros em seus sites.
+- [SDK ou data warehouse: onde decidir em tempo real](https://leandropanegassi.com.br/blog/sdk-ou-data-warehouse-amplitude.html): A Amplitude quer que você instale o SDK deles no seu cliente para resolver a latência que o seu data warehouse de sete dígitos não consegue tratar.
+- [Auto-instrumentation não elimina o trabalho de tracking](https://leandropanegassi.com.br/blog/segment-auto-instrumentation.html): Auto-instrumentation não elimina o trabalho de tracking. Ele move o trabalho para onde você não estava olhando.
+
+## Materiais ricos (PDF)
+
+- [Materiais ricos](https://leandropanegassi.com.br/materiais-ricos/): guias em PDF para download.
+- [Maturidade digital: em que nível sua empresa está?](https://leandropanegassi.com.br/materiais-ricos/pdf/cap1-maturidade-digital.pdf)
+- [Coleta e qualidade do sinal](https://leandropanegassi.com.br/materiais-ricos/pdf/cap2-coleta-e-qualidade-do-sinal.pdf)
+- [Arquitetura e governança de dados](https://leandropanegassi.com.br/materiais-ricos/pdf/cap3-arquitetura-e-governanca.pdf)
+- [Identidade, CDP e ativação](https://leandropanegassi.com.br/materiais-ricos/pdf/cap4-identidade-cdp-e-ativacao.pdf)
+
 ## Contato
 
 Consultoria, treinamentos e palestras: leandro@tecla.consulting
