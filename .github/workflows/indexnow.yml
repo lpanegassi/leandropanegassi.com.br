@@ -1,0 +1,60 @@
+name: IndexNow
+
+# Depois de cada publicação no GitHub Pages, avisa o IndexNow (Bing, Yandex e outros)
+# sobre as URLs que mudaram no push.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar o GitHub Pages publicar
+        run: sleep 90
+      - name: Enviar URLs alteradas
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          KEY: 61d47b2304a3d9d5559fbb477c98ad51
+          HOST: leandropanegassi.com.br
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          before, after = os.environ["BEFORE"], os.environ["AFTER"]
+          if set(before) == {"0"}:
+              files = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split()
+          else:
+              files = subprocess.run(["git", "diff", "--name-only", before, after], capture_output=True, text=True).stdout.split()
+          sitemap = set(open("tools/urls.txt").read().split())
+          urls = set()
+          for f in files:
+              if f == "index.html":
+                  u = f"https://{host}/"
+              elif f.endswith("/index.html"):
+                  u = f"https://{host}/{f[:-10]}"
+              elif f.endswith(".pdf"):
+                  u = f"https://{host}/{f}"
+              else:
+                  continue
+              if u in sitemap:
+                  urls.add(u)
+          if not urls:
+              print("Nenhuma URL pública mudou."); raise SystemExit
+          try:
+              urllib.request.urlopen(f"https://{host}/{key}.txt", timeout=20)
+          except Exception as e:
+              print("Domínio ainda não responde em HTTPS, IndexNow adiado:", e); raise SystemExit
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": sorted(urls)}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          r = urllib.request.urlopen(req, timeout=30)
+          print(r.status, len(urls), "URLs enviadas:", *sorted(urls), sep="\n")
+          PY
