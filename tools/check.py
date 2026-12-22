@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = "https://leandropanegassi.com.br"
 fails, notes = [], []
-pages = sorted(p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("tools/", "data/")))
+pages = sorted(p for p in glob.glob("**/*.html", recursive=True) if not p.startswith(("tools/", "data/", "google")))
 
 
 def local(u, base):

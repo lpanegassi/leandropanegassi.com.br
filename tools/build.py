@@ -462,7 +462,7 @@ ICONS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="i
 def add_icons():
     import glob
     for p in glob.glob("**/*.html", recursive=True):
-        if p.startswith(("tools/", "data/")):
+        if p.startswith(("tools/", "data/", "google")):
             continue
         s = read(p)
         if "<!--icons-->" not in s:
