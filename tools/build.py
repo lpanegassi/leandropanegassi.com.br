@@ -470,6 +470,33 @@ def add_icons():
             write(p, s)
 
 
+def add_analytics():
+    """GA4 (gtag.js) com Consent Mode v2: tudo negado até o visitante aceitar no banner (/consent.js).
+    O ID fica em data/analytics.json; vazio = remove o GA4 de todas as páginas."""
+    import glob
+    ga = json.loads(read("data/analytics.json")).get("ga4", "").strip()
+    assert not ga or re.fullmatch(r"G-[A-Z0-9]+", ga), ga
+    head = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+            "analytics_storage:'denied',wait_for_update:500});"
+            "try{if(localStorage.getItem('lp-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
+            f"gtag('js',new Date());gtag('config','{ga}');</script>"
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>'
+            '<script defer src="/consent.js"></script>')
+    foot = '<span><a href="#cookies" data-lp-cookies>Preferências de cookies</a></span>'
+    for p in glob.glob("**/*.html", recursive=True):
+        if p.startswith(("tools/", "data/", "google")):
+            continue
+        s = orig = read(p)
+        if ga:
+            s = put_block(s, "ga4", head, "</head>")
+            s = put_block(s, "cookies", foot, "</div></footer>")
+        else:
+            s = re.sub(r"<!--(ga4|cookies)-->.*?<!--/\1-->", "", s, flags=re.S)
+        if s != orig:
+            write(p, s)
+
+
 if __name__ == "__main__":
     home_txt = home_sections_from_llms()
     build_posts()
@@ -480,6 +507,7 @@ if __name__ == "__main__":
     build_feed()
     build_llms(home_txt)
     add_icons()
+    add_analytics()
     urls = build_sitemap(mats)
     write("tools/urls.txt", "\n".join(urls) + "\n")
     print(f"ok: {len(POSTS)} posts, {len(MATERIAIS)} materiais, {len(urls)} URLs no sitemap")
