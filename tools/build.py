@@ -471,33 +471,26 @@ def add_icons():
 
 
 def add_analytics():
-    """Google Tag Manager com Consent Mode v2: tudo negado até o visitante aceitar no banner (/consent.js).
-    As tags (GA4 e outras) são configuradas dentro do GTM. O ID fica em data/analytics.json;
-    vazio = remove o GTM de todas as páginas."""
+    """GA4 (gtag.js) com Consent Mode v2: tudo negado até o visitante aceitar no banner (/consent.js).
+    O ID fica em data/analytics.json; vazio = remove o GA4 de todas as páginas."""
     import glob
-    gtm = json.loads(read("data/analytics.json")).get("gtm", "").strip()
-    assert not gtm or re.fullmatch(r"GTM-[A-Z0-9]+", gtm), gtm
+    ga = json.loads(read("data/analytics.json")).get("ga4", "").strip()
+    assert not ga or re.fullmatch(r"G-[A-Z0-9]+", ga), ga
     head = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
             "analytics_storage:'denied',wait_for_update:500});"
             "try{if(localStorage.getItem('lp-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
-            "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
-            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
-            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
-            f"}})(window,document,'script','dataLayer','{gtm}');</script>"
+            f"gtag('js',new Date());gtag('config','{ga}');</script>"
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>'
             '<script defer src="/consent.js"></script>')
-    body = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={gtm}" height="0" width="0" '
-            'style="display:none;visibility:hidden"></iframe></noscript>')
     foot = '<span><a href="#cookies" data-lp-cookies>Preferências de cookies</a></span>'
     for p in glob.glob("**/*.html", recursive=True):
         if p.startswith(("tools/", "data/", "google")):
             continue
         s = orig = read(p)
         s = re.sub(r"<!--(ga4|gtm|gtmns|cookies)-->.*?<!--/\1-->", "", s, flags=re.S)
-        if gtm:
-            s = put_block(s, "gtm", head, "</head>")
-            m = re.search(r"<body[^>]*>", s)
-            s = s[:m.end()] + f"<!--gtmns-->{body}<!--/gtmns-->" + s[m.end():]
+        if ga:
+            s = put_block(s, "ga4", head, "</head>")
             s = put_block(s, "cookies", foot, "</div></footer>")
         if s != orig:
             write(p, s)

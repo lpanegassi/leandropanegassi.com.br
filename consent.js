@@ -1,5 +1,5 @@
-/* Banner de cookies (LGPD) + Consent Mode v2 + eventos no dataLayer (GTM).
-   O consentimento padrão (tudo negado) é definido no <head> de cada página, antes do GTM. */
+/* Banner de cookies (LGPD) + Consent Mode v2 + eventos do GA4.
+   O consentimento padrão (tudo negado) é definido no <head> de cada página, antes do gtag.js. */
 (function () {
   var KEY = "lp-consent";
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
@@ -41,7 +41,7 @@
 
   function start() {
     if (!get()) show();
-    // Eventos para o GTM (dataLayer). Downloads de PDF e cliques externos vêm da medição otimizada do GA4.
+    // Eventos do GA4. Downloads de PDF e cliques externos vêm da medição otimizada do GA4.
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
@@ -52,7 +52,7 @@
       else if (/chat\.whatsapp\.com/i.test(h)) ev = { event: "join_group", group_id: "comunidade_whatsapp" };
       else if (/wa\.me|whatsapp\.com/i.test(h)) ev = { event: "generate_lead", lead_method: "whatsapp" };
       else if (/linkedin\.com/i.test(h)) ev = { event: "linkedin_click" };
-      if (ev) { ev.link_url = a.href; window.dataLayer = window.dataLayer || []; window.dataLayer.push(ev); }
+      if (ev) { var name = ev.event; delete ev.event; ev.link_url = a.href; gtag("event", name, ev); }
     }, true);
   }
 
