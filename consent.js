@@ -1,5 +1,5 @@
-/* Banner de cookies (LGPD) + Consent Mode v2 + eventos do GA4.
-   O consentimento padrão (tudo negado) é definido no <head> de cada página, antes do gtag.js. */
+/* Banner de cookies (LGPD) + Consent Mode v2 + eventos no dataLayer (GTM).
+   O consentimento padrão (tudo negado) é definido no <head> de cada página, antes do GTM. */
 (function () {
   var KEY = "lp-consent";
   function gtag() { window.dataLayer = window.dataLayer || []; window.dataLayer.push(arguments); }
@@ -41,16 +41,18 @@
 
   function start() {
     if (!get()) show();
-    // Eventos: e-mail, WhatsApp e LinkedIn. Downloads de PDF e cliques externos vêm da medição otimizada do GA4.
+    // Eventos para o GTM (dataLayer). Downloads de PDF e cliques externos vêm da medição otimizada do GA4.
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
       var h = a.getAttribute("href");
       if (a.hasAttribute("data-lp-cookies")) { e.preventDefault(); show(); return; }
-      if (/^mailto:/i.test(h)) gtag("event", "generate_lead", { method: "email", link_url: h });
-      else if (/chat\.whatsapp\.com/i.test(h)) gtag("event", "join_group", { group_id: "comunidade_whatsapp", link_url: h });
-      else if (/wa\.me|whatsapp\.com/i.test(h)) gtag("event", "generate_lead", { method: "whatsapp", link_url: h });
-      else if (/linkedin\.com/i.test(h)) gtag("event", "linkedin_click", { link_url: h });
+      var ev = null;
+      if (/^mailto:/i.test(h)) ev = { event: "generate_lead", lead_method: "email" };
+      else if (/chat\.whatsapp\.com/i.test(h)) ev = { event: "join_group", group_id: "comunidade_whatsapp" };
+      else if (/wa\.me|whatsapp\.com/i.test(h)) ev = { event: "generate_lead", lead_method: "whatsapp" };
+      else if (/linkedin\.com/i.test(h)) ev = { event: "linkedin_click" };
+      if (ev) { ev.link_url = a.href; window.dataLayer = window.dataLayer || []; window.dataLayer.push(ev); }
     }, true);
   }
 
