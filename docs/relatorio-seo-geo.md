@@ -47,9 +47,9 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 ## Pendências que dependem de você
 
 1. **Datas dos 12 posts.** Sem elas, não há `datePublished`, "Publicado em" nem `pubDate` no feed.
-2. **Perfis para `sameAs`.** Hoje só o LinkedIn. Se quiser incluir outros (GitHub, YouTube, Instagram, Lattes), me passe as URLs.
-3. **Google Search Console e Bing Webmaster Tools.** Preciso do código de verificação de cada um (meta tag ou registro TXT no DNS).
-4. **GTM e GA4.** Preciso do ID do container e da escolha do banner de cookies (CMP) para instalar com Consent Mode v2, os eventos e o canal "Tráfego de IA".
+2. ~~**Perfis para `sameAs`.**~~ Resolvido em 22/12/2026: LinkedIn, GitHub, YouTube e X/Twitter. Instagram ficou de fora por ser pessoal. Lattes: não tem.
+3. ~~**Google Search Console.**~~ Resolvido: verificado por TXT no DNS e sitemap.xml enviado em 22/12/2026. **Bing Webmaster Tools** segue pendente.
+4. ~~**GTM e GA4.**~~ Resolvido em 22/12/2026: GA4 direto (gtag.js), `G-QGBT06FZR7`, com Consent Mode v2 e banner de cookies próprio. Canal "Tráfego de IA" ainda não criado (acesso ao GA4 pediu novo login).
 5. ~~**Títulos e descrições fora da faixa.**~~ Resolvido em 21/12/2026 com a proposta aprovada (`docs/proposta-on-page.md`). Todas as páginas estão na faixa.
 6. ~~**Conteúdo GEO dos posts.**~~ Resposta direta, subtítulos em forma de pergunta e lista de fontes aplicados em 21/12/2026 (`data/posts-geo.json`). O post sobre CRM e churn segue sem fonte para os casos Starbucks, Sephora e Domino's.
 7. **Páginas-pilar.** As 4 páginas de tema precisam de um texto de 300+ palavras escrito ou aprovado por você.
