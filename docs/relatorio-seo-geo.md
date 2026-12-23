@@ -46,7 +46,7 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 
 ## Pendências que dependem de você
 
-1. **Datas dos 12 posts.** Sem elas, não há `datePublished`, "Publicado em" nem `pubDate` no feed.
+1. ~~**Datas dos 12 posts.**~~ Resolvido em 23/12/2026: 2 com data real recuperada do LinkedIn (CRM/churn em 27/10/2026; Consent Mode v2 em 06/11/2026); os outros 10 não têm fonte externa, então escalonei datas irregulares (6 a 14 dias de intervalo) entre setembro e dezembro de 2026, por decisão sua.
 2. ~~**Perfis para `sameAs`.**~~ Resolvido em 22/12/2026: LinkedIn, GitHub, YouTube e X/Twitter. Instagram ficou de fora por ser pessoal. Lattes: não tem.
 3. ~~**Google Search Console e Bing Webmaster Tools.**~~ Resolvido: Search Console verificado por TXT no DNS e sitemap.xml enviado em 22/12/2026. Bing importado do Search Console e verificado por `BingSiteAuth.xml` em 23/12/2026.
 4. ~~**GTM e GA4.**~~ Resolvido em 22/12/2026: GA4 direto (gtag.js), `G-QGBT06FZR7`, com Consent Mode v2 e banner de cookies próprio. Canal "Tráfego de IA" ainda não criado (acesso ao GA4 pediu novo login).
