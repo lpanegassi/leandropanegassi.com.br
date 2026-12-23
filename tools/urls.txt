@@ -1,6 +1,7 @@
 https://leandropanegassi.com.br/
 https://leandropanegassi.com.br/blog/
 https://leandropanegassi.com.br/materiais-ricos/
+https://leandropanegassi.com.br/sobre/
 https://leandropanegassi.com.br/blog/activecampaign-meta-conversions-api/
 https://leandropanegassi.com.br/blog/apple-bloqueia-ids-alternativos/
 https://leandropanegassi.com.br/blog/consent-mode-v2-e-gtm-server-side/

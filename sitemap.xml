@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://leandropanegassi.com.br/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://leandropanegassi.com.br/blog/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://leandropanegassi.com.br/materiais-ricos/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://leandropanegassi.com.br/blog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://leandropanegassi.com.br/materiais-ricos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://leandropanegassi.com.br/sobre/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/blog/activecampaign-meta-conversions-api/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/blog/apple-bloqueia-ids-alternativos/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/blog/consent-mode-v2-e-gtm-server-side/</loc><lastmod>2026-12-23</lastmod></url>
@@ -15,8 +16,8 @@
   <url><loc>https://leandropanegassi.com.br/blog/pixels-cipa-vppa-consentimento-server-side/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/blog/sdk-ou-data-warehouse-amplitude/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/blog/segment-auto-instrumentation/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap1-maturidade-digital/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap2-coleta-e-qualidade-do-sinal/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap1-maturidade-digital/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap2-coleta-e-qualidade-do-sinal/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap3-arquitetura-e-governanca/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/materiais-ricos/cap4-identidade-cdp-e-ativacao/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://leandropanegassi.com.br/materiais-ricos/pdf/cap1-maturidade-digital.pdf</loc><lastmod>2026-12-21</lastmod></url>

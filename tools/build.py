@@ -259,6 +259,76 @@ def build_materials_index():
     write(p, s)
 
 
+# ----------------------------------------------------------- /sobre/
+def build_sobre_page():
+    base = read("materiais-ricos/index.html")
+    head = base.split("</head>")[0]
+    header = re.search(r"<header>.*?</header>", base, re.S).group(0).replace(' class="on"', "")
+    header = header.replace('<a href="/sobre/">', '<a class="on" href="/sobre/">')
+    footer = re.search(r"<footer>.*?</footer>", base, re.S).group(0)
+    mail_icon = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+                 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/>'
+                 '<path d="M3 6l9 7 9-7"/></svg>')
+    css = (".sp{padding:56px 0 90px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}"
+           ".sp h1{font-size:clamp(34px,5vw,56px)}.sp .lead{color:#F3F0E8;font-size:21px;line-height:1.5;margin:22px 0 0}"
+           ".sp p{color:#C9CDD3;font-size:17px;line-height:1.7}.sp h2{font:700 26px/1.2 'Space Grotesk';letter-spacing:-.02em;margin:44px 0 14px}"
+           ".sp article a{color:#19C37D;text-decoration:none}.sp article a:hover{text-decoration:underline}"
+           ".sp .side{position:sticky;top:24px;text-align:center}"
+           ".sp .side img{width:100%;max-width:220px;height:auto;border-radius:50%;border:1.5px solid #2A313C;display:block;margin:0 auto}"
+           ".sp .side .dl{margin-top:18px;width:100%;justify-content:center}.sp .side small{display:block;color:#A9B0BC;font-size:13px;margin-top:10px}"
+           "@media (max-width:860px){.sp{grid-template-columns:1fr}.sp .side{position:static;max-width:280px;margin:0 auto}}")
+    url = SITE + "/sobre/"
+    title = "Sobre Leandro Panegassi | Digital Analytics e Martech"
+    desc = ("Quem é Leandro Panegassi, consultor de Digital Analytics, Marketing Analytics e Martech no Brasil: "
+            "trajetória, especialidades e a comunidade que fundei.")
+    crumbs = [("Início", SITE + "/"), ("Sobre", url)]
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", head)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h)
+    h = re.sub(r'<meta name="claude:search"[^>]*>', "", h)
+    h = ensure_css(h, css + BC_CSS, "gen")
+    graph = [
+        {"@type": "ProfilePage", "@id": url + "#profile", "url": url, "name": title, "description": desc,
+         "inLanguage": "pt-BR", "isPartOf": {"@id": WEBSITE_ID}, "mainEntity": {"@id": PERSON_ID}},
+        breadcrumb_ld(crumbs),
+    ]
+    body = (f'<main><div class="w"><div style="padding-top:28px">{breadcrumb_html(crumbs)}</div>'
+            f'<div class="sp" style="padding-top:8px"><article>'
+            f'<div class="k">Sobre</div><h1>Sobre Leandro Panegassi</h1>'
+            f'<p class="lead">Consultor de Digital Analytics, Marketing Analytics e Martech, há mais de 15 anos '
+            f'ajudando empresas a decidir com dados em que confiam.</p>'
+            f'<p>Comecei como desenvolvedor. A curiosidade por entender o que acontecia com o dado depois que o '
+            f'código ia para produção me levou para analytics, primeiro medindo, depois perguntando por que o '
+            f'número mudava, até virar a frente principal da minha carreira.</p>'
+            f'<p>Passei por consultorias como CI&amp;T, Zoly e Gauge, criei áreas de Digital Analytics do zero em '
+            f'um banco, numa HR tech e num grupo de varejo, e já formei mais de 400 profissionais em Google '
+            f'Analytics e Google Tag Manager. Hoje lidero a área de Digital Analytics na Leega e toco a Tecla '
+            f'Consulting, minha consultoria própria, com mais de 80 projetos entregues em bancos, seguradoras, '
+            f'varejo, saúde e bens de consumo.</p>'
+            f'<h2>Como atuo hoje</h2>'
+            f'<p>No dia a dia, estruturo arquitetura de coleta web, app e server-side, resolvo atribuição e '
+            f'incrementalidade de investimento em mídia, construo identidade e CDP para CRM, e ajudo lideranças a '
+            f'decidir com Martech e IA sem perder controle do dado. O detalhe de cada frente está nas '
+            f'<a href="/#especialidades">especialidades</a>, na home.</p>'
+            f'<h2>Trajetória</h2>'
+            f'<p>Empresa por empresa, cargo por cargo: a linha do tempo completa da minha carreira, de '
+            f'desenvolvedor a Head de Digital Analytics, está na <a href="/#trajetoria">trajetória profissional</a>, '
+            f'na home.</p>'
+            f'<h2>Comunidade</h2>'
+            f'<p>Em 2018 fundei a <a href="/#comunidade">Tecla Digital Analytics</a>, hoje com mais de 600 membros '
+            f'ativos entre WhatsApp e Telegram: o maior grupo independente sobre o tema no Brasil, criado para '
+            f'compartilhar conhecimento sem fins lucrativos. Também sou associado à Digital Analytics Association, '
+            f'dos Estados Unidos, desde 2022.</p>'
+            f'<h2>Fale comigo</h2>'
+            f'<p>Para consultoria estratégica, projetos de Martech, treinamentos e palestras, me mande um e-mail.</p>'
+            f'</article><aside class="side">'
+            f'<img src="/img/leandro-panegassi.webp" width="600" height="600" alt="Foto de {AUTOR}" fetchpriority="high">'
+            f'<a class="dl" href="mailto:leandro@tecla.consulting" aria-label="Enviar e-mail para leandro@tecla.consulting">'
+            f'{mail_icon}Falar por e-mail</a><small>São Paulo, SP</small></aside></div></div></main>')
+    page = h + "</head><body>" + header + body + footer + "</body></html>"
+    page = put_block(strip_head_seo(page), "seo", seo_head(title, desc, url, SITE + "/og/home.jpg", "profile", graph), "</head>")
+    write("sobre/index.html", page)
+
+
 def build_blog_index():
     p = "blog/index.html"
     s = read(p)
@@ -320,7 +390,7 @@ def build_posts():
                f'{esc(m["titulo"])}</a>, {m["capitulo"].lower()} da série de Digital Analytics em PDF.</p></aside>') if m else ""
         autor = (f'<aside class="autor" aria-label="Sobre o autor"><img src="/img/leandro-panegassi.webp" width="72" height="72" '
                  f'alt="Foto de {AUTOR}" loading="lazy"><div><strong>{AUTOR}</strong><p>{DESCRITOR}</p><p>{esc(BIO)} '
-                 f'<a href="/#sobre">Conheça a trajetória</a>.</p></div></aside>')
+                 f'<a href="/sobre/">Conheça a trajetória</a>.</p></div></aside>')
         s = put_block(s, "extra", fontes + mat + autor, '<a class="back"')
         post = {"@type": "BlogPosting", "@id": url + "#post", "headline": x["titulo"], "description": x["meta_desc"],
                 "image": og_img("post", sl), "inLanguage": "pt-BR", "url": url, "mainEntityOfPage": url,
@@ -377,7 +447,8 @@ def build_home():
 
 # ----------------------------------------------------- arquivos de IA
 def build_sitemap(material_urls):
-    urls = [("/", "index.html"), ("/blog/", "blog/index.html"), ("/materiais-ricos/", "materiais-ricos/index.html")]
+    urls = [("/", "index.html"), ("/blog/", "blog/index.html"), ("/materiais-ricos/", "materiais-ricos/index.html"),
+            ("/sobre/", "sobre/index.html")]
     urls += [(f"/blog/{x['slug']}/", x["path"]) for x in POSTS]
     urls += [(f"/materiais-ricos/{m['slug']}/", f"materiais-ricos/{m['slug']}/index.html") for m in MATERIAIS]
     urls += [(f"/materiais-ricos/pdf/{m['slug']}.pdf", f"materiais-ricos/pdf/{m['slug']}.pdf") for m in MATERIAIS]
@@ -503,6 +574,7 @@ if __name__ == "__main__":
     build_blog_index()
     mats = build_material_pages()
     build_materials_index()
+    build_sobre_page()
     build_home()
     build_feed()
     build_llms(home_txt)
