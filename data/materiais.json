@@ -21,16 +21,52 @@
       "Roadmap em uma tela: do olhar à capacidade de dados."
     ],
     "numeros": [
-      {"valor": "63%", "texto": "dos líderes de dados não confiam nos próprios dados.", "fonte": "Gartner, pesquisa com 505 líderes de dados"},
-      {"valor": "+18 p.p.", "texto": "de crescimento de vendas nas marcas mais maduras.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
-      {"valor": "+29 p.p.", "texto": "de eficiência de custo em relação às menos maduras.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
-      {"valor": "9%", "texto": "das marcas estudadas estavam no estágio mais avançado.", "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"},
-      {"valor": "71%", "texto": "dos consumidores esperam interações personalizadas.", "fonte": "McKinsey, Next in Personalization, 2021"},
-      {"valor": "+17%", "texto": "de conversão no YouTube e +5% na busca com Enhanced Conversions.", "fonte": "Google, Enhanced Conversions"},
-      {"valor": "+27%", "texto": "em cartões emitidos com Google Ads.", "fonte": "Case Citibanamex, Google Ads"},
-      {"valor": "+40%", "texto": "de receita vinda de personalização nas empresas que crescem mais rápido.", "fonte": "McKinsey, Next in Personalization, 2021"}
+      {
+        "valor": "63%",
+        "texto": "dos líderes de dados não confiam nos próprios dados.",
+        "fonte": "Gartner, pesquisa com 505 líderes de dados"
+      },
+      {
+        "valor": "+18 p.p.",
+        "texto": "de crescimento de vendas nas marcas mais maduras.",
+        "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"
+      },
+      {
+        "valor": "+29 p.p.",
+        "texto": "de eficiência de custo em relação às menos maduras.",
+        "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"
+      },
+      {
+        "valor": "9%",
+        "texto": "das marcas estudadas estavam no estágio mais avançado.",
+        "fonte": "BCG e Google, The Fast Track to Digital Marketing Maturity, 2021"
+      },
+      {
+        "valor": "71%",
+        "texto": "dos consumidores esperam interações personalizadas.",
+        "fonte": "McKinsey, Next in Personalization, 2021"
+      },
+      {
+        "valor": "+17%",
+        "texto": "de conversão no YouTube e +5% na busca com Enhanced Conversions.",
+        "fonte": "Google, Enhanced Conversions"
+      },
+      {
+        "valor": "+27%",
+        "texto": "em cartões emitidos com Google Ads.",
+        "fonte": "Case Citibanamex, Google Ads"
+      },
+      {
+        "valor": "+40%",
+        "texto": "de receita vinda de personalização nas empresas que crescem mais rápido.",
+        "fonte": "McKinsey, Next in Personalization, 2021"
+      }
     ],
-    "posts": ["funding-martech-e-lock-in", "data-lake-e-agentes-de-ia", "segment-auto-instrumentation"]
+    "posts": [
+      "funding-martech-e-lock-in",
+      "data-lake-e-agentes-de-ia",
+      "segment-auto-instrumentation"
+    ]
   },
   {
     "slug": "cap2-coleta-e-qualidade-do-sinal",
@@ -53,12 +89,36 @@
       "Como os dados geram valor: sinal confiável vira ganho de mídia, de tempo e de confiança."
     ],
     "numeros": [
-      {"valor": "29,5%", "texto": "dos usuários de internet usam bloqueador de anúncios, ao menos às vezes.", "fonte": "GWI, 2º trimestre de 2025"},
-      {"valor": "US$ 12,9 mi", "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.", "fonte": "Gartner, 2021"},
-      {"valor": "70%+", "texto": "em média, das jornadas clique → conversão perdidas por recusa de cookie são recuperadas pela modelagem do Consent Mode.", "fonte": "Google, 2021"},
-      {"valor": "+20%", "texto": "de conversões no YouTube e 3% na Busca com Enhanced Conversions no case MandM Direct.", "fonte": "Google, case MandM Direct"}
+      {
+        "valor": "29,5%",
+        "texto": "dos usuários de internet usam bloqueador de anúncios, ao menos às vezes.",
+        "fonte": "GWI, 2º trimestre de 2025"
+      },
+      {
+        "valor": "US$ 12,9 mi",
+        "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.",
+        "fonte": "Gartner, 2021"
+      },
+      {
+        "valor": "70%+",
+        "texto": "em média, das jornadas clique → conversão perdidas por recusa de cookie são recuperadas pela modelagem do Consent Mode.",
+        "fonte": "Google, 2021"
+      },
+      {
+        "valor": "+20%",
+        "texto": "de conversões no YouTube e 3% na Busca com Enhanced Conversions no case MandM Direct.",
+        "fonte": "Google, case MandM Direct"
+      }
     ],
-    "posts": ["consent-mode-v2-e-gtm-server-side", "pixels-cipa-vppa-consentimento-server-side", "data-manager-api-sgtm-google-ads", "activecampaign-meta-conversions-api", "headless-shopify-atribuicao", "segment-auto-instrumentation", "gtm-descricao-de-versao-com-ia"]
+    "posts": [
+      "consent-mode-v2-e-gtm-server-side",
+      "pixels-cipa-vppa-consentimento-server-side",
+      "data-manager-api-sgtm-google-ads",
+      "activecampaign-meta-conversions-api",
+      "headless-shopify-atribuicao",
+      "segment-auto-instrumentation",
+      "gtm-descricao-de-versao-com-ia"
+    ]
   },
   {
     "slug": "cap3-arquitetura-e-governanca",
@@ -70,7 +130,8 @@
     "intro": [
       "Dado bruto não decide. Dado governado, sim.",
       "Como organizar o dado em bronze, prata e ouro para que mídia, produto e negócio usem o mesmo número, com segurança e custo sob controle.",
-      "Medallion não é organizar pastas. É decidir em qual camada cada regra vive e garantir que ela viva só ali."
+      "Medallion não é organizar pastas. É decidir em qual camada cada regra vive e garantir que ela viva só ali.",
+      "A camada extra para IA não é cosmética. Agente que consulta o dado em tempo real quebra quando a regra de negócio muda na camada errada, sem aviso. Por isso o capítulo trata governança como papel, não como ferramenta: alguém precisa ser dono de cada tabela e de cada definição de métrica, e responder quando o número diverge entre times. Sem esse dono, cada área volta a calcular a métrica do seu jeito, e a confiança no dado desaba antes mesmo de chegar à IA."
     ],
     "topicos": [
       "As dores do mercado: seis sinais de que o dado cresceu sem arquitetura.",
@@ -81,11 +142,27 @@
       "Como os dados geram valor: arquitetura vira velocidade, economia e confiança."
     ],
     "numeros": [
-      {"valor": "60%", "texto": "dos projetos de IA sem dado preparado devem ser abandonados até 2026.", "fonte": "Gartner, 2025"},
-      {"valor": "US$ 12,9 mi", "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.", "fonte": "Gartner, 2021"},
-      {"valor": "63%", "texto": "das organizações não têm, ou não sabem se têm, as práticas de gestão de dados certas para IA.", "fonte": "Gartner, 2025"}
+      {
+        "valor": "60%",
+        "texto": "dos projetos de IA sem dado preparado devem ser abandonados até 2026.",
+        "fonte": "Gartner, 2025"
+      },
+      {
+        "valor": "US$ 12,9 mi",
+        "texto": "por ano é o custo médio da baixa qualidade de dados para as organizações.",
+        "fonte": "Gartner, 2021"
+      },
+      {
+        "valor": "63%",
+        "texto": "das organizações não têm, ou não sabem se têm, as práticas de gestão de dados certas para IA.",
+        "fonte": "Gartner, 2025"
+      }
     ],
-    "posts": ["data-lake-e-agentes-de-ia", "sdk-ou-data-warehouse-amplitude", "funding-martech-e-lock-in"]
+    "posts": [
+      "data-lake-e-agentes-de-ia",
+      "sdk-ou-data-warehouse-amplitude",
+      "funding-martech-e-lock-in"
+    ]
   },
   {
     "slug": "cap4-identidade-cdp-e-ativacao",
@@ -97,7 +174,8 @@
     "intro": [
       "O problema não é falta de audiência, é excesso de campanhas disputando a mesma pessoa.",
       "Como transformar perfis espalhados em uma decisão por cliente, que respeita a escolha dele e prova resultado no P&L.",
-      "Supressão e conversão offline costumam liberar investimento antes de qualquer modelo, e esse ganho financia o resto do roadmap."
+      "Supressão e conversão offline costumam liberar investimento antes de qualquer modelo, e esse ganho financia o resto do roadmap.",
+      "Identidade não é um projeto de tecnologia isolado. É o ponto onde mídia, produto e CRM param de brigar pelo mesmo clique e passam a decidir pela mesma pessoa."
     ],
     "topicos": [
       "A jornada real: o mesmo cliente aparece em seis momentos, com seis rastros diferentes.",
@@ -110,12 +188,36 @@
       "Como os dados geram valor: do perfil ao P&L, que decisão muda e como provar."
     ],
     "numeros": [
-      {"valor": "76%", "texto": "dos consumidores se frustram quando a empresa não personaliza a interação.", "fonte": "McKinsey, 2021"},
-      {"valor": "3,6", "texto": "dispositivos conectados por pessoa no mundo, na projeção para 2023.", "fonte": "Cisco Annual Internet Report"},
-      {"valor": "3,1", "texto": "dispositivos e conexões por pessoa na América Latina no mesmo período.", "fonte": "Cisco Annual Internet Report"},
-      {"valor": "10 a 15%", "texto": "de aumento de receita é o resultado mais comum da personalização.", "fonte": "McKinsey, 2021"},
-      {"valor": "40%", "texto": "mais receita vinda de personalização nas empresas que crescem mais rápido.", "fonte": "McKinsey, 2021"}
+      {
+        "valor": "76%",
+        "texto": "dos consumidores se frustram quando a empresa não personaliza a interação.",
+        "fonte": "McKinsey, 2021"
+      },
+      {
+        "valor": "3,6",
+        "texto": "dispositivos conectados por pessoa no mundo, na projeção para 2023.",
+        "fonte": "Cisco Annual Internet Report"
+      },
+      {
+        "valor": "3,1",
+        "texto": "dispositivos e conexões por pessoa na América Latina no mesmo período.",
+        "fonte": "Cisco Annual Internet Report"
+      },
+      {
+        "valor": "10 a 15%",
+        "texto": "de aumento de receita é o resultado mais comum da personalização.",
+        "fonte": "McKinsey, 2021"
+      },
+      {
+        "valor": "40%",
+        "texto": "mais receita vinda de personalização nas empresas que crescem mais rápido.",
+        "fonte": "McKinsey, 2021"
+      }
     ],
-    "posts": ["apple-bloqueia-ids-alternativos", "crm-em-tempo-real-e-churn", "sdk-ou-data-warehouse-amplitude"]
+    "posts": [
+      "apple-bloqueia-ids-alternativos",
+      "crm-em-tempo-real-e-churn",
+      "sdk-ou-data-warehouse-amplitude"
+    ]
   }
 ]
