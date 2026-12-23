@@ -53,7 +53,7 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 5. ~~**Títulos e descrições fora da faixa.**~~ Resolvido em 21/12/2026 com a proposta aprovada (`docs/proposta-on-page.md`). Todas as páginas estão na faixa.
 6. ~~**Conteúdo GEO dos posts.**~~ Resolvido em 23/12/2026: adicionei fontes (Retail Dive, McKinsey e Qlik) para os casos Starbucks, Sephora e Domino's no post de CRM e churn.
 7. ~~**Páginas-pilar.**~~ Resolvido em 23/12/2026: cap3 e cap4 estavam abaixo de 300 palavras; adicionei um parágrafo em cada um (aprovado por você antes de publicar). Os 4 agora passam de 300 palavras.
-8. **Página `/sobre/`.** Hoje a biografia está na home. Uma página separada repetiria o mesmo texto; decida se quer uma versão própria.
+8. ~~**Página `/sobre/`.**~~ Resolvido em 23/12/2026: criei `/sobre/` com texto próprio (não repete a home), em primeira pessoa, com link de volta para especialidades, trajetória e comunidade na home. A bio resumida continua na home, com um link "Ver biografia completa" para a página nova. A caixa de autor dos posts do blog agora aponta para `/sobre/` em vez de `/#sobre`. De quebra, corrigi os links "Início" e "Blog" do cabeçalho de `/materiais-ricos/`, que estavam quebrados (apontavam para `#`).
 9. ~~**Capas repetidas.**~~ Resolvido em 23/12/2026: gerei uma ilustração própria, no estilo do site, para Data Manager API, Pixels/CIPA/VPPA e SDK ou Data Warehouse (os 3 posts que dividiam capa com outro).
 10. **Telefone nos PDFs.** Decisão sua em 23/12/2026: manter como está, não mexer.
 11. **Foto.** Decisão sua em 23/12/2026: manter como está, não mexer.
