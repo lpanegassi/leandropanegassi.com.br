@@ -48,15 +48,15 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 
 1. **Datas dos 12 posts.** Sem elas, não há `datePublished`, "Publicado em" nem `pubDate` no feed.
 2. ~~**Perfis para `sameAs`.**~~ Resolvido em 22/12/2026: LinkedIn, GitHub, YouTube e X/Twitter. Instagram ficou de fora por ser pessoal. Lattes: não tem.
-3. ~~**Google Search Console.**~~ Resolvido: verificado por TXT no DNS e sitemap.xml enviado em 22/12/2026. **Bing Webmaster Tools** segue pendente.
+3. ~~**Google Search Console e Bing Webmaster Tools.**~~ Resolvido: Search Console verificado por TXT no DNS e sitemap.xml enviado em 22/12/2026. Bing importado do Search Console e verificado por `BingSiteAuth.xml` em 23/12/2026.
 4. ~~**GTM e GA4.**~~ Resolvido em 22/12/2026: GA4 direto (gtag.js), `G-QGBT06FZR7`, com Consent Mode v2 e banner de cookies próprio. Canal "Tráfego de IA" ainda não criado (acesso ao GA4 pediu novo login).
 5. ~~**Títulos e descrições fora da faixa.**~~ Resolvido em 21/12/2026 com a proposta aprovada (`docs/proposta-on-page.md`). Todas as páginas estão na faixa.
 6. ~~**Conteúdo GEO dos posts.**~~ Resposta direta, subtítulos em forma de pergunta e lista de fontes aplicados em 21/12/2026 (`data/posts-geo.json`). O post sobre CRM e churn segue sem fonte para os casos Starbucks, Sephora e Domino's.
 7. **Páginas-pilar.** As 4 páginas de tema precisam de um texto de 300+ palavras escrito ou aprovado por você.
 8. **Página `/sobre/`.** Hoje a biografia está na home. Uma página separada repetiria o mesmo texto; decida se quer uma versão própria.
-9. **Capas repetidas.** Três pares de posts usam a mesma imagem de capa: ActiveCampaign e Data Manager API; Consent Mode e Pixels/CIPA; CRM e churn e SDK ou data warehouse.
-10. **Telefone nos PDFs.** O último slide de cada PDF traz o seu celular, que fica público para download.
-11. **Foto.** A foto dos PDFs é diferente da foto do site. O guia pede a mesma foto em todo lugar.
+9. ~~**Capas repetidas.**~~ Resolvido em 23/12/2026: gerei uma ilustração própria, no estilo do site, para Data Manager API, Pixels/CIPA/VPPA e SDK ou Data Warehouse (os 3 posts que dividiam capa com outro).
+10. **Telefone nos PDFs.** Decisão sua em 23/12/2026: manter como está, não mexer.
+11. **Foto.** Decisão sua em 23/12/2026: manter como está, não mexer.
 12. **Depoimentos como `Review`.** Não marquei. O Google não exibe avaliações que uma pessoa publica sobre si mesma, e a marcação pode ser vista como autopromoção.
 
 ## Itens do guia não aplicáveis ou adaptados
