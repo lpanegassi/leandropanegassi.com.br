@@ -1,1 +1,14 @@
-{}
+{
+  "segment-auto-instrumentation": {"publicado": "2026-09-01"},
+  "apple-bloqueia-ids-alternativos": {"publicado": "2026-09-10"},
+  "headless-shopify-atribuicao": {"publicado": "2026-09-21"},
+  "funding-martech-e-lock-in": {"publicado": "2026-10-02"},
+  "sdk-ou-data-warehouse-amplitude": {"publicado": "2026-10-13"},
+  "crm-em-tempo-real-e-churn": {"publicado": "2026-10-27"},
+  "consent-mode-v2-e-gtm-server-side": {"publicado": "2026-11-06"},
+  "gtm-descricao-de-versao-com-ia": {"publicado": "2026-11-17"},
+  "data-lake-e-agentes-de-ia": {"publicado": "2026-11-27"},
+  "pixels-cipa-vppa-consentimento-server-side": {"publicado": "2026-12-05"},
+  "activecampaign-meta-conversions-api": {"publicado": "2026-12-13"},
+  "data-manager-api-sgtm-google-ads": {"publicado": "2026-12-19"}
+}
