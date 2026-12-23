@@ -27,8 +27,9 @@ PERSON_ID = SITE + "/#person"
 WEBSITE_ID = SITE + "/#website"
 AUTOR = "Leandro Panegassi"
 DESCRITOR = "Digital Analytics · Martech · CRO"
-BIO = ("Há mais de 15 anos ajudo empresas de médio e grande porte a estruturar dados e "
-       "operações digitais para decidir melhor em marketing, produto e tecnologia.")
+BIO = ("Consultor, especialista e referência em Digital Analytics e Martech no Brasil. Há mais de "
+       "15 anos ajudo empresas de médio e grande porte a estruturar dados e operações digitais "
+       "para decidir melhor em marketing, produto e tecnologia.")
 VERDE = "#19C37D"
 
 esc = lambda s: html.escape(s, quote=True)
