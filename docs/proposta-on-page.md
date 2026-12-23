@@ -11,7 +11,7 @@ Responda, por exemplo, “aprovo tudo”, “aprovo tudo menos X” ou “no pos
 | Página | Hoje | Proposta | Caracteres |
 |---|---|---|---|
 | Home (/), título | Leandro Panegassi, Digital Analytics (36) | Leandro Panegassi \| Digital Analytics, Martech e CRO | 52 |
-| Home (/), descrição | Leandro Panegassi é consultor e estrategista de Digital Analytics, Marketing Analytics e Martech no Brasil, com 15+ anos, 80+ projetos, 400+ profissionais formados e fundador da comunidade Tecla Digital Analytics. (213) | Leandro Panegassi, consultor de Digital Analytics, Marketing Analytics e Martech no Brasil: 15+ anos, 80+ projetos e 400+ profissionais formados. | 145 |
+| Home (/), descrição | Leandro Panegassi é consultor e estrategista de Digital Analytics, Marketing Analytics e Martech no Brasil, com 15+ anos, 80+ projetos, 400+ profissionais formados e fundador da comunidade Tecla Digital Analytics. (213) | Leandro Panegassi, consultor e especialista em Digital Analytics, Marketing Analytics e Martech no Brasil: 15+ anos, 80+ projetos e 400+ profissionais formados. (atualizado em 23/12/2026 para cobrir "especialista", "referência" e "profissional" também) | 160 |
 | Blog (/blog/), título | Blog \| Leandro Panegassi (24) | Blog de Digital Analytics e Martech \| Leandro Panegassi | 55 |
 | Blog (/blog/), descrição | Textos sobre Digital Analytics, Martech, coleta server-side, privacidade e arquitetura de dados. (96) | Análises sobre Digital Analytics e Martech: coleta server-side, Consent Mode, privacidade, atribuição, CRM e arquitetura de dados, com o que muda na prática. | 157 |
 | Materiais ricos (/materiais-ricos/), título | Materiais ricos \| Leandro Panegassi (35) | Materiais de Digital Analytics em PDF \| Leandro Panegassi | 57 |
