@@ -157,6 +157,12 @@ No mercado brasileiro, o desafio ganha peso extra porque grande parte das plataf
 A virada eficiente ocorre quando a arquitetura filtra interações secundárias logo na borda, enviando ao CRM apenas estados de intenção claros, gatilhos de abandono e índices de afinidade que realmente movimentam receita.
 E NA SUA EMPRESA?Sua arquitetura atual ativa os sinais do cliente em tempo real ou suas decisões ainda dependem de lotes noturnos?
 
+## Fontes
+
+- [Retail Dive: Starbucks aposta em personalização e comércio conversacional](https://www.retaildive.com/news/starbucks-embraces-conversational-commerce-boosts-personalization/431917/)
+- [McKinsey: The winning formula — o que é preciso para liderar em omnichannel (caso Sephora)](https://www.mckinsey.com/industries/retail/our-insights/the-winning-formula-what-it-takes-to-build-leading-omnichannel-operations)
+- [Qlik: como dados em tempo real melhoraram eficiência e vendas da Domino's](https://www.qlik.com/us/solutions/customers/customer-stories/dominos)
+
 ---
 
 URL: https://leandropanegassi.com.br/blog/data-lake-e-agentes-de-ia/
