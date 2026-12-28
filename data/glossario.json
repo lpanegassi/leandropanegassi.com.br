@@ -1,0 +1,62 @@
+[
+  {
+    "id": "martech",
+    "termo": "O que é Martech?",
+    "definicao": "Martech é a junção de marketing e tecnologia: o conjunto de ferramentas (CDP, CRM, automação, analytics, ad tech) que uma empresa usa para planejar, executar e medir marketing. Na prática, é o \u201cstack\u201d de sistemas por trás da campanha, não a campanha em si.",
+    "relacionado": {"titulo": "Funding de martech despenca: qual conector sobrevive?", "url": "/blog/funding-martech-e-lock-in/"}
+  },
+  {
+    "id": "cdp",
+    "termo": "O que é CDP (Customer Data Platform)?",
+    "definicao": "CDP é a sigla de Customer Data Platform: um software que unifica o dado do mesmo cliente vindo de fontes diferentes (site, app, CRM, loja física) num perfil único, usado depois para segmentação e ativação. No Brasil, CDP também é usado para Centro de Detenção Provisória; neste site, a sigla sozinha é sempre sobre a plataforma de dados de cliente.",
+    "relacionado": {"titulo": "Identidade, CDP e ativação", "url": "/materiais-ricos/cap4-identidade-cdp-e-ativacao/"}
+  },
+  {
+    "id": "cdp-composable",
+    "termo": "O que é uma CDP composable e quando usar?",
+    "definicao": "Uma CDP composable não entrega tudo pronto num pacote fechado: ela se conecta ao data warehouse que a empresa já tem, em vez de duplicar o dado numa base própria, e deixa cada módulo (identidade, segmentação, ativação) ser escolhido e trocado separadamente. Faz sentido quando a empresa já investiu num warehouse moderno e quer ativação sem recriar a base de dados em outro lugar.",
+    "relacionado": {"titulo": "Identidade, CDP e ativação", "url": "/materiais-ricos/cap4-identidade-cdp-e-ativacao/"}
+  },
+  {
+    "id": "data-lake",
+    "termo": "O que é Data Lake?",
+    "definicao": "Data lake é um repositório que guarda dado bruto, de qualquer formato, sem exigir um esquema definido antes da gravação (schema-on-read). É onde a maioria das empresas guarda o volume de eventos de produto, marketing e app antes de qualquer tratamento.",
+    "relacionado": {"titulo": "Agentes de IA colapsam o data lake pensado para lote", "url": "/blog/data-lake-e-agentes-de-ia/"}
+  },
+  {
+    "id": "data-warehouse",
+    "termo": "O que é Data Warehouse (e como ele difere do Data Lake)?",
+    "definicao": "Data warehouse é um banco de dados estruturado e otimizado para consulta analítica, com esquema definido antes da gravação (schema-on-write). Diferente do data lake, que aceita dado bruto de qualquer formato, o warehouse já entrega tabelas prontas para BI e relatórios.",
+    "relacionado": {"titulo": "SDK ou data warehouse: onde decidir em tempo real", "url": "/blog/sdk-ou-data-warehouse-amplitude/"}
+  },
+  {
+    "id": "data-lakehouse",
+    "termo": "O que é Data Lakehouse?",
+    "definicao": "Data lakehouse é a arquitetura que une as duas abordagens: guarda o dado bruto como um data lake, mas adiciona governança, transação e performance de consulta próprias de um data warehouse, sem duplicar a base entre os dois sistemas.",
+    "relacionado": {"titulo": "Agentes de IA colapsam o data lake pensado para lote", "url": "/blog/data-lake-e-agentes-de-ia/"}
+  },
+  {
+    "id": "consent-mode",
+    "termo": "O que é Consent Mode (v2) do Google?",
+    "definicao": "Consent Mode é o mecanismo do Google que ajusta o comportamento das tags (Google Analytics, Google Ads) conforme o consentimento do usuário no banner de cookies, em vez de simplesmente bloquear ou liberar a tag inteira. A versão 2 exige dois sinais novos, ad_user_data e ad_personalization, hoje obrigatórios para personalização de anúncios no EEA.",
+    "relacionado": {"titulo": "Consent Mode v2 e GTM Server-Side: o que o banner não limpa", "url": "/blog/consent-mode-v2-e-gtm-server-side/"}
+  },
+  {
+    "id": "cro",
+    "termo": "O que é CRO (Conversion Rate Optimization)?",
+    "definicao": "CRO é a sigla de Conversion Rate Optimization: a disciplina de testar hipóteses, com testes A/B e multivariados, para aumentar a taxa de conversão de um site ou app sem aumentar o tráfego. É diferente do CRO usado para Conselho Regional de Odontologia; nas buscas em português os dois se confundem, mas aqui a sigla é sempre sobre otimização de conversão.",
+    "relacionado": {"titulo": "Especialidades", "url": "/#especialidades"}
+  },
+  {
+    "id": "gtm-server-side",
+    "termo": "O que é GTM Server-Side (Google Tag Manager server-side)?",
+    "definicao": "GTM Server-Side é o modo de operar o Google Tag Manager rodando num servidor controlado por você, ou por um provedor como Stape ou Cloudflare, em vez de rodar inteiramente no navegador do usuário. Ele reduz o bloqueio por ad blockers e pelo ITP do Safari, e permite tratar e filtrar o dado antes de enviá-lo a cada plataforma.",
+    "relacionado": {"titulo": "Consent Mode v2 e GTM Server-Side: o que o banner não limpa", "url": "/blog/consent-mode-v2-e-gtm-server-side/"}
+  },
+  {
+    "id": "digital-analytics",
+    "termo": "O que é Digital Analytics?",
+    "definicao": "Digital Analytics é a disciplina de coletar, organizar e interpretar o comportamento digital, em site, app e campanhas, para apoiar decisão de negócio. Vai além de abrir um relatório: inclui arquitetura de coleta, qualidade de dado, governança e a ponte entre o número e a decisão executiva.",
+    "relacionado": {"titulo": "Especialidades", "url": "/#especialidades"}
+  }
+]

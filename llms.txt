@@ -1,6 +1,6 @@
 # Leandro Panegassi
 
-> Site de Leandro Panegassi, consultor e estrategista de Digital Analytics, Marketing Analytics e Martech no Brasil (Digital Analytics · Martech · CRO). Biografia, blog e materiais em PDF sobre coleta, privacidade, arquitetura de dados, identidade e ativação.
+> Site de Leandro Panegassi, consultor e estrategista de Digital Analytics, Marketing Analytics e Martech no Brasil (Digital Analytics · Martech · CRO (Conversion Rate Optimization)). Biografia, blog e materiais em PDF sobre coleta, privacidade, arquitetura de dados, identidade e ativação.
 
 ## Sobre
 
@@ -74,7 +74,21 @@ Para entrar no grupo do WhatsApp: https://chat.whatsapp.com/LQPewi9Lln7Ig5WwBsnz
 - [Maturidade digital: em que nível sua empresa está?](https://leandropanegassi.com.br/materiais-ricos/cap1-maturidade-digital/): Os quatro perfis de maturidade, do Skeptics ao Leaders, com o que priorizar no roadmap de dados em cada estágio. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap1-maturidade-digital.pdf
 - [Coleta e qualidade do sinal](https://leandropanegassi.com.br/materiais-ricos/cap2-coleta-e-qualidade-do-sinal/): Oito pontos onde o sinal de conversão se perde, a arquitetura em quatro camadas e um roadmap de 180 dias. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap2-coleta-e-qualidade-do-sinal.pdf
 - [Arquitetura e governança de dados](https://leandropanegassi.com.br/materiais-ricos/cap3-arquitetura-e-governanca/): Bronze, prata, ouro e a camada para IA, com oito práticas e os papéis que sustentam a governança. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap3-arquitetura-e-governanca.pdf
-- [Identidade, CDP e ativação](https://leandropanegassi.com.br/materiais-ricos/cap4-identidade-cdp-e-ativacao/): Como decidir por cliente em vez de por campanha, respeitando o consentimento e provando resultado no P&L. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap4-identidade-cdp-e-ativacao.pdf
+- [Identidade, CDP e ativação](https://leandropanegassi.com.br/materiais-ricos/cap4-identidade-cdp-e-ativacao/): Como decidir por cliente com uma CDP (Customer Data Platform), respeitando consentimento e provando resultado no P&L. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap4-identidade-cdp-e-ativacao.pdf
+
+## Glossário
+
+- [Glossário](https://leandropanegassi.com.br/glossario/): definições diretas de Martech, CDP, data lake, data warehouse, Consent Mode, CRO e GTM server-side.
+- O que é Martech? Martech é a junção de marketing e tecnologia: o conjunto de ferramentas (CDP, CRM, automação, analytics, ad tech) que uma empresa usa para planejar, executar e medir marketing. Na prática, é o “stack” de sistemas por trás da campanha, não a campanha em si.
+- O que é CDP (Customer Data Platform)? CDP é a sigla de Customer Data Platform: um software que unifica o dado do mesmo cliente vindo de fontes diferentes (site, app, CRM, loja física) num perfil único, usado depois para segmentação e ativação. No Brasil, CDP também é usado para Centro de Detenção Provisória; neste site, a sigla sozinha é sempre sobre a plataforma de dados de cliente.
+- O que é uma CDP composable e quando usar? Uma CDP composable não entrega tudo pronto num pacote fechado: ela se conecta ao data warehouse que a empresa já tem, em vez de duplicar o dado numa base própria, e deixa cada módulo (identidade, segmentação, ativação) ser escolhido e trocado separadamente. Faz sentido quando a empresa já investiu num warehouse moderno e quer ativação sem recriar a base de dados em outro lugar.
+- O que é Data Lake? Data lake é um repositório que guarda dado bruto, de qualquer formato, sem exigir um esquema definido antes da gravação (schema-on-read). É onde a maioria das empresas guarda o volume de eventos de produto, marketing e app antes de qualquer tratamento.
+- O que é Data Warehouse (e como ele difere do Data Lake)? Data warehouse é um banco de dados estruturado e otimizado para consulta analítica, com esquema definido antes da gravação (schema-on-write). Diferente do data lake, que aceita dado bruto de qualquer formato, o warehouse já entrega tabelas prontas para BI e relatórios.
+- O que é Data Lakehouse? Data lakehouse é a arquitetura que une as duas abordagens: guarda o dado bruto como um data lake, mas adiciona governança, transação e performance de consulta próprias de um data warehouse, sem duplicar a base entre os dois sistemas.
+- O que é Consent Mode (v2) do Google? Consent Mode é o mecanismo do Google que ajusta o comportamento das tags (Google Analytics, Google Ads) conforme o consentimento do usuário no banner de cookies, em vez de simplesmente bloquear ou liberar a tag inteira. A versão 2 exige dois sinais novos, ad_user_data e ad_personalization, hoje obrigatórios para personalização de anúncios no EEA.
+- O que é CRO (Conversion Rate Optimization)? CRO é a sigla de Conversion Rate Optimization: a disciplina de testar hipóteses, com testes A/B e multivariados, para aumentar a taxa de conversão de um site ou app sem aumentar o tráfego. É diferente do CRO usado para Conselho Regional de Odontologia; nas buscas em português os dois se confundem, mas aqui a sigla é sempre sobre otimização de conversão.
+- O que é GTM Server-Side (Google Tag Manager server-side)? GTM Server-Side é o modo de operar o Google Tag Manager rodando num servidor controlado por você, ou por um provedor como Stape ou Cloudflare, em vez de rodar inteiramente no navegador do usuário. Ele reduz o bloqueio por ad blockers e pelo ITP do Safari, e permite tratar e filtrar o dado antes de enviá-lo a cada plataforma.
+- O que é Digital Analytics? Digital Analytics é a disciplina de coletar, organizar e interpretar o comportamento digital, em site, app e campanhas, para apoiar decisão de negócio. Vai além de abrir um relatório: inclui arquitetura de coleta, qualidade de dado, governança e a ponte entre o número e a decisão executiva.
 
 ## Contato
 

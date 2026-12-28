@@ -26,7 +26,7 @@ SITE = "https://leandropanegassi.com.br"
 PERSON_ID = SITE + "/#person"
 WEBSITE_ID = SITE + "/#website"
 AUTOR = "Leandro Panegassi"
-DESCRITOR = "Digital Analytics · Martech · CRO"
+DESCRITOR = "Digital Analytics · Martech · CRO (Conversion Rate Optimization)"
 BIO = ("Consultor, especialista e referência em Digital Analytics e Martech no Brasil. Há mais de "
        "15 anos ajudo empresas de médio e grande porte a estruturar dados e operações digitais "
        "para decidir melhor em marketing, produto e tecnologia.")
@@ -137,6 +137,7 @@ def person_ref():
 
 # ---------------------------------------------------------------- dados
 MATERIAIS = json.loads(read("data/materiais.json"))
+GLOSSARIO = json.loads(read("data/glossario.json"))
 DATAS = json.loads(read("data/posts-datas.json")) if os.path.exists("data/posts-datas.json") else {}
 GEO = json.loads(read("data/posts-geo.json")) if os.path.exists("data/posts-geo.json") else {}
 
@@ -306,7 +307,7 @@ def build_sobre_page():
             f'varejo, saúde e bens de consumo.</p>'
             f'<h2>Como atuo hoje</h2>'
             f'<p>No dia a dia, estruturo arquitetura de coleta web, app e server-side, resolvo atribuição e '
-            f'incrementalidade de investimento em mídia, construo identidade e CDP para CRM, e ajudo lideranças a '
+            f'incrementalidade de investimento em mídia, construo identidade e CDP (Customer Data Platform) para CRM, e ajudo lideranças a '
             f'decidir com Martech e IA sem perder controle do dado. O detalhe de cada frente está nas '
             f'<a href="/#especialidades">especialidades</a>, na home.</p>'
             f'<h2>Trajetória</h2>'
@@ -327,6 +328,61 @@ def build_sobre_page():
     page = h + "</head><body>" + header + body + footer + "</body></html>"
     page = put_block(strip_head_seo(page), "seo", seo_head(title, desc, url, SITE + "/og/home.jpg", "profile", graph), "</head>")
     write("sobre/index.html", page)
+
+
+def build_glossario_page():
+    base = read("materiais-ricos/index.html")
+    head = base.split("</head>")[0]
+    header = re.search(r"<header>.*?</header>", base, re.S).group(0).replace(' class="on"', "")
+    header = header.replace('<a href="/glossario/">', '<a class="on" href="/glossario/">')
+    footer = re.search(r"<footer>.*?</footer>", base, re.S).group(0)
+    css = (".gp{padding:56px 0 90px;max-width:760px}.gp h1{font-size:clamp(34px,5vw,56px)}"
+           ".gp .lead{color:#F3F0E8;font-size:21px;line-height:1.5;margin:22px 0 0}"
+           ".gp article{border-top:1px solid #2A313C;margin-top:36px;padding-top:36px}"
+           ".gp article:first-of-type{border-top:none;margin-top:44px;padding-top:0}"
+           ".gp h2{font:700 24px/1.3 'Space Grotesk';letter-spacing:-.02em;margin:0 0 12px;scroll-margin-top:24px}"
+           ".gp p{color:#C9CDD3;font-size:17px;line-height:1.7;margin:0 0 10px}"
+           ".gp .rel{font-size:15px}.gp .rel a{color:#19C37D;text-decoration:none}.gp .rel a:hover{text-decoration:underline}"
+           ".gp .idx{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;padding:0;margin:26px 0 0}"
+           ".gp .idx a{color:#A9B0BC;text-decoration:none;font:500 13px 'IBM Plex Mono',monospace}.gp .idx a:hover{color:#19C37D}")
+    url = SITE + "/glossario/"
+    title = "Glossário de Digital Analytics e Martech | Leandro Panegassi"
+    desc = ("Glossário com definições diretas de Martech, CDP, data lake, data warehouse, Consent Mode, CRO e "
+            "GTM server-side, com exemplos e posts relacionados.")
+    crumbs = [("Início", SITE + "/"), ("Glossário", url)]
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", head)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h)
+    h = re.sub(r'<meta name="claude:search"[^>]*>', "", h)
+    h = ensure_css(h, css + BC_CSS, "gen")
+    faq = [{"@type": "Question", "name": g["termo"], "acceptedAnswer": {"@type": "Answer", "text": g["definicao"]}}
+           for g in GLOSSARIO]
+    graph = [
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "name": title, "description": desc,
+         "inLanguage": "pt-BR", "isPartOf": {"@id": WEBSITE_ID}, "author": person_ref(), "mainEntity": faq},
+        breadcrumb_ld(crumbs),
+    ]
+    def rotulo(termo):
+        t = termo.rstrip("?")
+        for pref in ("O que é uma ", "O que é um ", "O que é "):
+            if t.startswith(pref):
+                return t[len(pref):]
+        return t
+    index = "".join(f'<li><a href="#{g["id"]}">{esc(rotulo(g["termo"]))}</a></li>' for g in GLOSSARIO)
+    terms = "".join(
+        f'<article id="{g["id"]}"><h2>{esc(g["termo"])}</h2><p>{esc(g["definicao"])}</p>'
+        + (f'<p class="rel">Relacionado: <a href="{esc(g["relacionado"]["url"])}">{esc(g["relacionado"]["titulo"])}</a></p>'
+           if g.get("relacionado") else "")
+        + "</article>"
+        for g in GLOSSARIO)
+    body = (f'<main><div class="w"><div style="padding-top:28px">{breadcrumb_html(crumbs)}</div>'
+            f'<div class="gp" style="padding-top:8px">'
+            f'<div class="k">Glossário</div><h1>Glossário de Digital Analytics e Martech</h1>'
+            f'<p class="lead">Definições diretas, sem rodeio, dos termos mais citados no blog e nos materiais '
+            f'— incluindo siglas que se confundem com outra coisa em português.</p>'
+            f'<ul class="idx">{index}</ul>{terms}</div></div></main>')
+    page = h + "</head><body>" + header + body + footer + "</body></html>"
+    page = put_block(strip_head_seo(page), "seo", seo_head(title, desc, url, SITE + "/og/home.jpg", "website", graph), "</head>")
+    write("glossario/index.html", page)
 
 
 def build_blog_index():
@@ -448,7 +504,7 @@ def build_home():
 # ----------------------------------------------------- arquivos de IA
 def build_sitemap(material_urls):
     urls = [("/", "index.html"), ("/blog/", "blog/index.html"), ("/materiais-ricos/", "materiais-ricos/index.html"),
-            ("/sobre/", "sobre/index.html")]
+            ("/sobre/", "sobre/index.html"), ("/glossario/", "glossario/index.html")]
     urls += [(f"/blog/{x['slug']}/", x["path"]) for x in POSTS]
     urls += [(f"/materiais-ricos/{m['slug']}/", f"materiais-ricos/{m['slug']}/index.html") for m in MATERIAIS]
     urls += [(f"/materiais-ricos/pdf/{m['slug']}.pdf", f"materiais-ricos/pdf/{m['slug']}.pdf") for m in MATERIAIS]
@@ -512,6 +568,10 @@ def build_llms(home_text):
           f"- [Materiais ricos]({SITE}/materiais-ricos/): série de Digital Analytics em quatro capítulos, com página de resumo e PDF de cada um."]
     for m in MATERIAIS:
         L.append(f"- [{m['titulo']}]({SITE}/materiais-ricos/{m['slug']}/): {m['resumo']} PDF: {SITE}/materiais-ricos/pdf/{m['slug']}.pdf")
+    L += ["", "## Glossário", "",
+          f"- [Glossário]({SITE}/glossario/): definições diretas de Martech, CDP, data lake, data warehouse, "
+          "Consent Mode, CRO e GTM server-side."]
+    L += [f"- {g['termo']} {g['definicao']}" for g in GLOSSARIO]
     L += ["", "## Contato", "", "Consultoria, treinamentos e palestras: leandro@tecla.consulting", ""]
     write("llms.txt", "\n".join(L))
     full = [f"# {AUTOR}: textos completos do blog", "", f"> Versão em Markdown dos posts de {SITE}/blog/.", ""]
@@ -575,6 +635,7 @@ if __name__ == "__main__":
     mats = build_material_pages()
     build_materials_index()
     build_sobre_page()
+    build_glossario_page()
     build_home()
     build_feed()
     build_llms(home_txt)
@@ -582,4 +643,4 @@ if __name__ == "__main__":
     add_analytics()
     urls = build_sitemap(mats)
     write("tools/urls.txt", "\n".join(urls) + "\n")
-    print(f"ok: {len(POSTS)} posts, {len(MATERIAIS)} materiais, {len(urls)} URLs no sitemap")
+    print(f"ok: {len(POSTS)} posts, {len(MATERIAIS)} materiais, {len(GLOSSARIO)} termos no glossário, {len(urls)} URLs no sitemap")
