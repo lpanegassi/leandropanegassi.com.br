@@ -37,8 +37,8 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 |---|---|
 | HTML sem JS | Passou. Título, texto e JSON-LD estão no HTML entregue. |
 | robots.txt e sitemap.xml | Passou. 23 URLs absolutas, todas com arquivo. |
-| Schemas | JSON-LD válido em todas as páginas (verificação local). Falta rodar o Rich Results Test e o Schema Markup Validator com o domínio no ar. |
-| Lighthouse mobile | Home 99/100/100/100, blog 99/100/100/100, post 100/100/100/100, material 99/100/100/100 (Performance, Acessibilidade, Boas práticas, SEO). Medido em servidor local; refazer com o domínio no ar. |
+| Schemas | Passou em 28/12/2026 com o domínio no ar. Rich Results Test (Google): home, post e material com 100% dos itens válidos (achei e corrigi um `VideoObject` incompleto na home — ver pendências). Schema Markup Validator: 0 erros em todos os tipos (só avisos não-críticos, normais em `ProfessionalService`). |
+| Lighthouse mobile (PageSpeed Insights, domínio no ar, 28/12/2026) | Home 100/100/100/100, post 100/100/100/100, material 100/100/100/100 (Performance, Acessibilidade, Boas práticas, SEO). Achei e corrigi 2 problemas de contraste de cor (ver pendências) antes de bater 100 em acessibilidade. |
 | Metadados | Passou. Toda página tem title, description, canonical e og:image. |
 | Links | Passou. Nenhum link interno quebrado; os 4 PDFs existem e estão no sitemap. |
 | Datas | Passou. Nenhuma data inventada. |
@@ -58,6 +58,10 @@ Datas dos posts: preencha `data/posts-datas.json` assim e rode o build:
 10. **Telefone nos PDFs.** Decisão sua em 23/12/2026: manter como está, não mexer.
 11. **Foto.** Decisão sua em 23/12/2026: manter como está, não mexer.
 12. **Depoimentos como `Review`.** Não marquei. O Google não exibe avaliações que uma pessoa publica sobre si mesma, e a marcação pode ser vista como autopromoção.
+13. ~~**Verificação externa (Rich Results Test, Schema Validator, Lighthouse no domínio ao vivo).**~~ Feita em 28/12/2026. Achei e corrigi 3 problemas reais:
+    - `VideoObject` incompleto no JSON-LD da home (faltava `thumbnailUrl`, `uploadDate`, `description` e `embedUrl` nos 2 vídeos citados) — o Rich Results Test marcava como inválido. Completei com dados reais do YouTube (data de upload e descrição originais).
+    - Link "Ver biografia completa" (novo, da página `/sobre/`) com o verde de fundo escuro `#19C37D` sobre a seção clara da home — contraste de ~2:1. Troquei para `var(--sinal-p)`, o verde já usado nessa seção.
+    - Link "Preferências de cookies" do rodapé, nas 4 páginas de material, no índice de materiais e em `/sobre/`, caindo no azul padrão do navegador (sem CSS próprio) sobre fundo escuro — contraste de ~2:1. Faltava a regra `a{color:inherit}` no CSS base de `materiais-ricos/index.html` (home e blog já tinham). Home, blog, post e material agora fecham 100/100/100/100 no Lighthouse mobile.
 
 ## Itens do guia não aplicáveis ou adaptados
 
