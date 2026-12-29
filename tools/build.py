@@ -377,8 +377,8 @@ def build_glossario_page():
     body = (f'<main><div class="w"><div style="padding-top:28px">{breadcrumb_html(crumbs)}</div>'
             f'<div class="gp" style="padding-top:8px">'
             f'<div class="k">Glossário</div><h1>Glossário de Digital Analytics e Martech</h1>'
-            f'<p class="lead">Definições diretas, sem rodeio, dos termos mais citados no blog e nos materiais '
-            f'— incluindo siglas que se confundem com outra coisa em português.</p>'
+            f'<p class="lead">Definições diretas, sem rodeio, dos termos mais citados no blog e nos materiais, '
+            f'incluindo siglas que se confundem com outra coisa em português.</p>'
             f'<ul class="idx">{index}</ul>{terms}</div></div></main>')
     page = h + "</head><body>" + header + body + footer + "</body></html>"
     page = put_block(strip_head_seo(page), "seo", seo_head(title, desc, url, SITE + "/og/home.jpg", "website", graph), "</head>")
