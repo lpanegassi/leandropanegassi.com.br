@@ -19,7 +19,9 @@ https://leandropanegassi.com.br/materiais-ricos/cap1-maturidade-digital/
 https://leandropanegassi.com.br/materiais-ricos/cap2-coleta-e-qualidade-do-sinal/
 https://leandropanegassi.com.br/materiais-ricos/cap3-arquitetura-e-governanca/
 https://leandropanegassi.com.br/materiais-ricos/cap4-identidade-cdp-e-ativacao/
+https://leandropanegassi.com.br/materiais-ricos/cap5-server-side-tagging-e-enriquecimento/
 https://leandropanegassi.com.br/materiais-ricos/pdf/cap1-maturidade-digital.pdf
 https://leandropanegassi.com.br/materiais-ricos/pdf/cap2-coleta-e-qualidade-do-sinal.pdf
 https://leandropanegassi.com.br/materiais-ricos/pdf/cap3-arquitetura-e-governanca.pdf
 https://leandropanegassi.com.br/materiais-ricos/pdf/cap4-identidade-cdp-e-ativacao.pdf
+https://leandropanegassi.com.br/materiais-ricos/pdf/cap5-server-side-tagging-e-enriquecimento.pdf

@@ -219,5 +219,67 @@
       "crm-em-tempo-real-e-churn",
       "sdk-ou-data-warehouse-amplitude"
     ]
+  },
+  {
+    "slug": "cap5-server-side-tagging-e-enriquecimento",
+    "titulo": "Server-side tagging deveria ser simples",
+    "titulo_seo": "GTM server-side na prática (PDF)",
+    "capitulo": "Capítulo 5",
+    "tema": "Server-side tagging e enriquecimento de dados",
+    "slides": 12,
+    "resumo": "Por que o dado sai incompleto do navegador, o custo real do GTM server-side e como enriquecer e medir o ganho.",
+    "intro": [
+      "Bloqueador, ITP e LGPD já tiraram dado do seu navegador antes de qualquer relatório abrir.",
+      "O capítulo mostra as dores que o server-side resolve, o que muda no domínio, nos cookies e no consentimento, quanto custa rodar isso no Google Cloud por volume de requisições, o custo real que não aparece na fatura, e o comparativo entre montar a infraestrutura à mão ou hospedar na Stape, com Setup Wizard, Enricher e os indicadores que mostram o ganho.",
+      "Avance slide a slide. O servidor só ajuda quando aplica consentimento e qualidade, não só coleta mais."
+    ],
+    "topicos": [
+      "As dores que o server-side resolve: bloqueadores, ITP, click IDs e LGPD.",
+      "O que muda com o server-side: domínio, cookies, dados pessoais e mídia.",
+      "Quantos servidores o seu volume pede, pela régua do Google Cloud.",
+      "O custo que não aparece na fatura: rede, segurança, disponibilidade e pessoas.",
+      "GTM no Google Cloud x GTM na Stape: o mesmo container, duas formas de operar.",
+      "Setup Wizard: setup sem montar tag a tag, com migração do que já existe.",
+      "Enricher: quem o usuário é em todos os eventos, e quando vale enriquecer.",
+      "Qualidade, consentimento e os quatro indicadores que mostram o ganho.",
+      "Oito cuidados para um servidor correto."
+    ],
+    "numeros": [
+      {
+        "valor": "29,5%",
+        "texto": "dos usuários de internet usam bloqueador de anúncios ao menos às vezes.",
+        "fonte": "GWI, 2º trimestre de 2025"
+      },
+      {
+        "valor": "55%",
+        "texto": "dos sites gravam cookies de anúncio depois de o usuário recusar o rastreamento.",
+        "fonte": "webXray, auditoria na Califórnia"
+      },
+      {
+        "valor": "78%",
+        "texto": "dos banners auditados falharam em proteger a escolha do usuário.",
+        "fonte": "webXray, auditoria de consentimento, 2026"
+      },
+      {
+        "valor": "~R$ 250",
+        "texto": "por servidor ao mês no Google Cloud, com 1 vCPU e CPU sempre alocada.",
+        "fonte": "Google, Set up server-side tagging with Cloud Run"
+      },
+      {
+        "valor": "+40% a 50%",
+        "texto": "em conversões na Meta para a ApriL Parfumerie após trocar o Google Cloud pela Stape.",
+        "fonte": "Stape, case de clientes"
+      },
+      {
+        "valor": "10% → 85%",
+        "texto": "dos leads medidos na Finobo depois do server-side com a Meta Conversions API.",
+        "fonte": "Stape, case de clientes"
+      }
+    ],
+    "posts": [
+      "consent-mode-v2-e-gtm-server-side",
+      "data-manager-api-sgtm-google-ads",
+      "pixels-cipa-vppa-consentimento-server-side"
+    ]
   }
 ]

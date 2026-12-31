@@ -75,6 +75,7 @@ Para entrar no grupo do WhatsApp: https://chat.whatsapp.com/LQPewi9Lln7Ig5WwBsnz
 - [Coleta e qualidade do sinal](https://leandropanegassi.com.br/materiais-ricos/cap2-coleta-e-qualidade-do-sinal/): Oito pontos onde o sinal de conversão se perde, a arquitetura em quatro camadas e um roadmap de 180 dias. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap2-coleta-e-qualidade-do-sinal.pdf
 - [Arquitetura e governança de dados](https://leandropanegassi.com.br/materiais-ricos/cap3-arquitetura-e-governanca/): Bronze, prata, ouro e a camada para IA, com oito práticas e os papéis que sustentam a governança. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap3-arquitetura-e-governanca.pdf
 - [Identidade, CDP e ativação](https://leandropanegassi.com.br/materiais-ricos/cap4-identidade-cdp-e-ativacao/): Como decidir por cliente com uma CDP (Customer Data Platform), respeitando consentimento e provando resultado no P&L. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap4-identidade-cdp-e-ativacao.pdf
+- [Server-side tagging deveria ser simples](https://leandropanegassi.com.br/materiais-ricos/cap5-server-side-tagging-e-enriquecimento/): Por que o dado sai incompleto do navegador, o custo real do GTM server-side e como enriquecer e medir o ganho. PDF: https://leandropanegassi.com.br/materiais-ricos/pdf/cap5-server-side-tagging-e-enriquecimento.pdf
 
 ## Glossário
 
